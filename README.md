@@ -1,5 +1,16 @@
 # Torchheart
 
-A browser game. To play, open `index.html` in a web browser (an internet connection may be needed for libraries loaded from a CDN).
+Free first-person 3D dungeon crawler in your browser. Descend five floors, find loot and better torches, and slay an ancient dragon. Your heartbeat is your health.
 
-Once GitHub Pages is turned on for this repository, it can be played at `https://<your-username>.github.io/torchheart/`.
+**[▶ Play Torchheart free in your browser](https://0nerror.github.io/torchheart/)**
+
+No download or install needed. Works on desktop and mobile browsers.
+
+## More free browser games
+
+- [Pillar Pals](https://0nerror.github.io/pillar-pals/)
+- [Deadzone Command](https://0nerror.github.io/deadzone-command/)
+- [The Greywater Sigil](https://0nerror.github.io/the-greywater-sigil/)
+- [Chrome Requiem](https://0nerror.github.io/chrome-requiem/)
+- [The Spire That Fell](https://0nerror.github.io/the-spire-that-fell/)
+- [The Hollow Count](https://0nerror.github.io/the-hollow-count/)
