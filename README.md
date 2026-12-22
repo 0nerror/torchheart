@@ -1,6 +1,6 @@
 # Torchheart
 
-Free first-person 3D dungeon crawler in your browser. Descend five floors, find loot and better torches, and slay an ancient dragon. Your heartbeat is your health.
+Free first-person 3D dungeon crawler in your browser. Descend five floors, solve puzzles, dodge traps, open treasure chests and slay an ancient dragon. Your heartbeat is your health.
 
 **[▶ Play Torchheart free in your browser](https://0nerror.github.io/torchheart/)**
 

@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="artifact-thumbnail" href="thumb.jpg">
-<meta name="claude:search" content="Torchheart is a real-time, first-person dungeon crawler in cel-shaded 3D. Descend five floors, find weapons, armor, potions and torches, and slay an ancient dragon at the bottom. Health is a heartbeat that races as you take damage and fight, and better torches make the world look better. A retro grid-based dungeon crawler RPG in the style of early 1980s maze games.">
+<meta name="claude:search" content="Torchheart is a real-time, first-person dungeon crawler in cel-shaded 3D. Descend five floors, solve puzzles, dodge traps, open treasure chests, find weapons, armor and torches, and slay an ancient dragon at the bottom. Health is a heartbeat that races as you take damage and fight, and better torches make the world look better. A retro grid-based dungeon crawler RPG in the style of early 1980s maze games.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Uncial+Antiqua&family=Alegreya+Sans:wght@400;700;800&display=swap" rel="stylesheet">
 <style>
@@ -33,8 +33,8 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 #scrv.pop{animation:pop .45s ease-out}@keyframes pop{0%{transform:scale(1.5);color:#fff6c0}100%{transform:scale(1)}}
 #boss{flex:1;max-width:520px;text-align:center;margin:4px auto 0}
 #boss b{font-family:'Uncial Antiqua',serif;font-weight:400;color:#ffb38a;font-size:18px;text-shadow:0 2px 0 #000}
-#boss i,#burn{display:block;height:12px;border:2px solid #000;border-radius:7px;background:#2a0d0a;overflow:hidden;margin-top:4px}
-#boss s,#burn s{display:block;height:100%;background:linear-gradient(#ff8a4a,#c02818);text-decoration:none}
+#boss i,#burn,#wear{display:block;height:12px;border:2px solid #000;border-radius:7px;background:#2a0d0a;overflow:hidden;margin-top:4px}
+#boss s,#burn s,#wear s{display:block;height:100%;background:linear-gradient(#ff8a4a,#c02818);text-decoration:none}
 #mini{width:150px;height:150px;background:rgba(8,5,3,.75);border:2px solid var(--edge);border-radius:10px;image-rendering:pixelated}
 #prompt{position:absolute;left:50%;top:62%;transform:translateX(-50%);background:rgba(10,6,4,.82);border:2px solid var(--edge);border-radius:10px;padding:6px 14px;font-weight:700;text-align:center;max-width:92vw}
 #prompt:empty{display:none}
@@ -50,7 +50,8 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 #gear{background:rgba(14,8,6,.8);border:2px solid var(--edge);border-radius:12px;padding:8px 12px;width:240px;font-size:14px}
 #gear b{color:var(--gold)}
 #gear small{color:var(--dim)}
-#burn{height:8px;margin:4px 0}
+#burn,#wear{height:8px;margin:4px 0}
+#wear s{background:linear-gradient(#e6eef6,#7f93a8)}#wear.lo s{background:linear-gradient(#ff9a7a,#c03018)}
 #burn s{background:linear-gradient(#ffe08a,#ff8a2a)}
 #touch{position:absolute;right:12px;bottom:150px;display:none;grid-template-columns:repeat(3,58px);gap:6px;pointer-events:auto}
 #touch button,#touch2 button{height:52px;border-radius:12px;border:2px solid var(--edge);background:rgba(20,12,8,.78);font-weight:800;font-size:15px}
@@ -61,7 +62,7 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
  #bar{grid-template-columns:auto minmax(0,1fr)}
  #log{grid-column:1/-1}
  #gear{grid-column:1/-1;width:auto;display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center}
- #gear #burn{width:120px}
+ #gear #burn,#gear #wear{width:120px}
  #heart{width:140px;height:70px}
  #mini{width:96px;height:96px}
  #log{font-size:13px;max-height:70px}
@@ -79,10 +80,10 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
  #boss b{font-size:13px}
  #prompt{font-size:13px;padding:4px 10px}
  #title{background:linear-gradient(rgba(0,0,0,.86),rgba(0,0,0,.7) 70%,rgba(0,0,0,.4))}
- #title .in{display:flex;flex-direction:column}#title ul{order:3}#start{order:1;align-self:flex-start}#seedrow{order:2;margin-bottom:16px}#bestT{order:4}
+ #title .in{display:flex;flex-direction:column}#title ul{order:3}#start{order:1;align-self:flex-start}#seedrow{order:2;margin-bottom:16px}#boot,#boot2{order:1}#bestT{order:4}
 }
 @media (pointer:coarse) and (orientation:portrait){
- :root{--vh:max(44%,calc(100% - 352px))}
+ :root{--vh:max(44%,calc(100% - 362px))}
  #cv{height:var(--vh)}
  #prompt{top:auto;bottom:calc(100% - var(--vh) + 10px)}
  #status{top:10px}#status span{font-size:12px;padding:2px 9px}
@@ -91,7 +92,7 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
  #flr{float:left;padding:5px 10px;align-self:auto}
  #gear{width:auto;display:block;overflow:hidden;clear:both;margin-top:4px;padding:4px 10px;font-size:12px;line-height:1.3}
  #gear>div{display:inline}#gear>div+div{margin:0 0 0 8px!important}#gear br{display:none}#gws{margin-left:6px}
- #gear #burn{width:auto;margin:3px 0 0}
+ #gear #burn,#gear #wear{width:auto;height:6px;margin:3px 0 0}
  #log{clear:both;float:none;font-size:12.5px;max-height:36px;padding-top:4px;line-height:1.4}
  #touch,#touch2{bottom:calc(10px + env(safe-area-inset-bottom))}
  #touch{left:8px;right:auto;grid-template-columns:repeat(3,60px);gap:6px}
@@ -152,6 +153,11 @@ button:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .stats b{color:var(--ink)}
 h4{margin:14px 0 6px;color:#e8c27a;font-size:15px}
 #mapov canvas{width:min(86vmin,620px);height:min(86vmin,620px);image-rendering:pixelated;border:3px solid var(--edge);border-radius:12px;background:#0b0705}
+#mapin{display:flex;gap:16px;align-items:stretch;justify-content:center;max-width:100%}#mapin canvas{flex:none}
+#mapn{width:250px;background:var(--panel);border:3px solid var(--edge);border-radius:12px;padding:12px 16px;overflow:auto;font-size:15px}#mapn h3{color:var(--gold);font-size:19px;margin-bottom:8px}#mapn p{margin:0 0 9px}
+.lg{font-size:13px;color:var(--dim);border-top:1px solid var(--edge);padding-top:9px}.lg span{display:inline-block;white-space:nowrap;margin-right:6px}.lg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin:0 4px 0 2px}
+@media (max-aspect-ratio:11/10){#mapin{flex-direction:column;align-items:center}#mapin canvas{width:min(92vw,54vh);height:min(92vw,54vh)}#mapn{width:min(92vw,54vh);max-height:32vh}}
+#ask{background:rgba(0,0,0,.35)}#ask .card{max-width:520px;text-align:center}#ask h2{color:var(--gold);font-size:26px}#askp{font-size:20px;line-height:1.4;white-space:pre-line;color:#ffe9c8;margin:12px 0 18px}#askb{display:grid;gap:8px}#askb button{min-height:46px;font-size:17px}
 #end h2{font-size:clamp(34px,6vw,56px);color:var(--gold);margin-bottom:8px}
 #end p{color:#e9dcc6}
 #tint{position:fixed;inset:0;pointer-events:none;opacity:0;transition:opacity .5s,box-shadow .5s}
@@ -173,16 +179,17 @@ h4{margin:14px 0 6px;color:#e8c27a;font-size:15px}
 #endb{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px}
 #end .best{text-align:left}
 @media (prefers-reduced-motion:reduce){.edge,#dark{transition:none}}
+#boot,#boot2{margin:12px 0 4px;padding:10px 14px;border-radius:10px;background:#4a1410;border:2px solid #ff7a50;color:#ffe2d2;font-size:15px;line-height:1.45;max-width:560px}
 </style>
 <title>Torchheart: Free 3D Dungeon Crawler RPG</title>
-<meta name="description" content="Free first-person 3D dungeon crawler in your browser. Descend five floors, find loot and better torches, and slay an ancient dragon. Your heartbeat is your health.">
+<meta name="description" content="Free first-person 3D dungeon crawler in your browser. Descend five floors, solve puzzles, dodge traps, open treasure chests and slay an ancient dragon. Your heartbeat is your health.">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <link rel="canonical" href="https://0nerror.github.io/torchheart/">
 <meta name="theme-color" content="#111111">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="0nerror games">
 <meta property="og:title" content="Torchheart: Free 3D Dungeon Crawler RPG">
-<meta property="og:description" content="Free first-person 3D dungeon crawler in your browser. Descend five floors, find loot and better torches, and slay an ancient dragon. Your heartbeat is your health.">
+<meta property="og:description" content="Free first-person 3D dungeon crawler in your browser. Descend five floors, solve puzzles, dodge traps, open treasure chests and slay an ancient dragon. Your heartbeat is your health.">
 <meta property="og:url" content="https://0nerror.github.io/torchheart/">
 <meta property="og:image" content="https://0nerror.github.io/torchheart/preview.jpg">
 <meta property="og:image:width" content="1200">
@@ -190,13 +197,12 @@ h4{margin:14px 0 6px;color:#e8c27a;font-size:15px}
 <meta property="og:image:alt" content="Torchheart title screen">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Torchheart: Free 3D Dungeon Crawler RPG">
-<meta name="twitter:description" content="Free first-person 3D dungeon crawler in your browser. Descend five floors, find loot and better torches, and slay an ancient dragon. Your heartbeat is your health.">
+<meta name="twitter:description" content="Free first-person 3D dungeon crawler in your browser. Descend five floors, solve puzzles, dodge traps, open treasure chests and slay an ancient dragon. Your heartbeat is your health.">
 <meta name="twitter:image" content="https://0nerror.github.io/torchheart/preview.jpg">
-<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Torchheart", "description": "Free first-person 3D dungeon crawler in your browser. Descend five floors, find loot and better torches, and slay an ancient dragon. Your heartbeat is your health.", "url": "https://0nerror.github.io/torchheart/", "image": "https://0nerror.github.io/torchheart/preview.jpg", "genre": ["RPG", "Dungeon crawler", "Action"], "gamePlatform": "Web browser", "applicationCategory": "Game", "operatingSystem": "Any", "playMode": "SinglePlayer", "isAccessibleForFree": true, "inLanguage": "en", "author": {"@type": "Person", "name": "0nerror"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "VideoGame", "name": "Torchheart", "description": "Free first-person 3D dungeon crawler in your browser. Descend five floors, solve puzzles, dodge traps, open treasure chests and slay an ancient dragon. Your heartbeat is your health.", "url": "https://0nerror.github.io/torchheart/", "image": "https://0nerror.github.io/torchheart/preview.jpg", "genre": ["RPG", "Dungeon crawler", "Action"], "gamePlatform": "Web browser", "applicationCategory": "Game", "operatingSystem": "Any", "playMode": "SinglePlayer", "isAccessibleForFree": true, "inLanguage": "en", "author": {"@type": "Person", "name": "0nerror"}, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
 </head>
 <body>
-<noscript><h1>Torchheart</h1><p>Free first-person 3D dungeon crawler in your browser. Descend five floors, find loot and better torches, and slay an ancient dragon. Your heartbeat is your health.</p><p>This game needs JavaScript turned on to play.</p></noscript>
-
+<noscript><h1>Torchheart</h1><p>Free first-person 3D dungeon crawler in your browser. Descend five floors, solve puzzles, dodge traps, open treasure chests and slay an ancient dragon. Your heartbeat is your health.</p><p>This game needs JavaScript turned on to play.</p></noscript>
 <canvas id="cv"></canvas>
 <div class="edge" id="hl"></div><div class="edge" id="hr"></div><div class="edge" id="hb"></div><div class="edge" id="ht"></div>
 <div id="pulse"></div><div id="tint"></div>
@@ -212,7 +218,7 @@ h4{margin:14px 0 6px;color:#e8c27a;font-size:15px}
   <div id="heartbox"><canvas id="heart" width="400" height="200"></canvas><div id="hb2"><b id="bpm">60</b><br><span id="hstate">Steady</span></div></div>
   <div id="flr"><h3 id="flrn">Floor 1</h3><small id="flrs"></small><br><small id="seedl" style="opacity:.6"></small><div id="scr">Score <b id="scrv">0</b> · <span id="goldv">0</span> gold</div></div>
   <div id="log"></div>
-  <div id="gear"><div><b id="gw"></b><br><small id="gws"></small></div><div style="margin-top:6px"><b id="gt"></b> <small id="gtv"></small></div><i id="burn"><s></s></i><small id="gp"></small></div>
+  <div id="gear"><div><b id="gw"></b><br><small id="gws"></small></div><i id="wear"><s></s></i><div style="margin-top:6px"><b id="gt"></b> <small id="gtv"></small></div><i id="burn"><s></s></i><small id="gp"></small></div>
  </div>
  <div id="touch">
   <button data-k="sl" aria-label="Step left">◁</button><button data-k="fw" aria-label="Forward">▲</button><button data-k="sr" aria-label="Step right">▷</button>
@@ -220,7 +226,7 @@ h4{margin:14px 0 6px;color:#e8c27a;font-size:15px}
  </div>
  <div id="touch2">
   <button class="atk" data-k="atk">Attack</button>
-  <button data-k="get">Take</button><button data-k="down">Descend</button>
+  <button data-k="get">Use</button><button data-k="down">Descend</button>
   <button data-k="inv">Pack</button><button data-k="map">Map</button>
  </div>
 </div>
@@ -233,12 +239,14 @@ h4{margin:14px 0 6px;color:#e8c27a;font-size:15px}
   <p class="tag">Five floors down, beneath the rats and the restless dead, an ancient dragon sleeps on its hoard. Take a torch, and listen to your heart.</p>
   <ul>
    <li><i></i><span><b>Your heartbeat is your health.</b> Wounds and hard fighting make it race. Push it too far and you faint; let it stop and you die.</span></li>
-   <li><i></i><span><b>A better torch means a better view.</b> A pitch torch shows a dim, rough world. Lanterns and glowstones show it clearly and in full colour.</span></li>
-   <li><i></i><span><b>Gear gets better the deeper you go.</b> Floor 1 has rusty daggers. Floor 5 has Dragonbane, and Vorthrax the Ember Wyrm.</span></li>
-   <li><i></i><span><b>Doors, keys and secrets.</b> Locked vaults hold the best loot, so hunt for keys. A cold draft whispers where a wall is hollow; a bright torch shows the cracks.</span></li>
+   <li><i></i><span><b>A better torch means a better view.</b> Pine is common; finer lights are rare, last longer and show even hidden traps. With no light at all, it is pitch black.</span></li>
+   <li><i></i><span><b>Weapons wear out.</b> Every hit counts, so carry a spare. Better steel lies deeper, down to Dragonbane and Vorthrax the Ember Wyrm.</span></li>
+   <li><i></i><span><b>Puzzles, traps and secrets.</b> Statues lack eyes, stone faces ask riddles, loose bricks open gates. Walk into anything curious to use it, and watch the floor.</span></li>
    <li><i></i><span><b>Listen.</b> Every creature has its own sound: rattling bones, squeaks, a wet squelch in the dark. Headphones help. Light and loot are scarce, and wounds heal slowly while something hunts you.</span></li>
   </ul>
   <button class="btn" id="start">Enter the dungeon</button>
+  <div id="boot" hidden></div>
+  <noscript><div id="boot2">This viewer has JavaScript switched off, so the game can't run. On a computer or Android phone, save the file and open it with <b>Chrome</b>. An iPhone or iPad only previews saved files, so there you need the web link instead.</div></noscript>
   <div id="seedrow"><label for="seed">Seed</label><input id="seed" placeholder="random" maxlength="24" autocomplete="off" spellcheck="false"><small>The same seed builds the same dungeon. Share one to race a friend.</small></div>
   <div class="best" id="bestT" hidden></div>
   <div id="keys">
@@ -246,7 +254,7 @@ h4{margin:14px 0 6px;color:#e8c27a;font-size:15px}
    <b>A / D</b><span>Turn left / right</span>
    <b>Q / E</b><span>Step sideways</span>
    <b>Space / click</b><span>Attack the space in front of you</span>
-   <b>G</b><span>Take items on the floor</span>
+   <b>G</b><span>Take items; open chests; use what is in front of you</span>
    <b>I</b><span>Pack: equip, drink, read</span>
    <b>H · M · Enter</b><span>Quick heal · map · go down the ladder</span>
   </div>
@@ -254,9 +262,16 @@ h4{margin:14px 0 6px;color:#e8c27a;font-size:15px}
 </div>
 
 <div class="ov" id="inv" hidden><div class="card" id="invc"></div></div>
-<div class="ov" id="mapov" hidden><canvas id="bigmap" width="660" height="660"></canvas></div>
+<div class="ov" id="mapov" hidden><div id="mapin"><canvas id="bigmap" width="660" height="660"></canvas><div id="mapn"><h3>What you know</h3><div id="clues"></div><p class="lg"><span><i style="background:#ffc040"></i>Chest</span> <span><i style="background:#b070ff"></i>Sealed gate</span> <span><i style="background:#d090ff"></i>Oddity</span> <span><i style="background:#ff9a40"></i>Brazier</span> <span><i style="background:#60c0ff"></i>Ladder</span></p></div></div></div>
+<div class="ov" id="ask" hidden><div class="card"><h2 id="askt"></h2><p id="askp"></p><div id="askb"></div></div></div>
 <div class="ov" id="end" hidden><div class="card" style="text-align:center;max-width:560px"><h2 id="endt"></h2><p id="endp"></p><div id="score"></div><div id="newbest"></div><div class="stats" id="ends" style="justify-content:center"></div><div id="endb"><button class="btn" id="again">New dungeon</button><button class="btn" id="retry" style="background:linear-gradient(#d9c7a4,#9a8460)">Retry this seed</button></div><div class="best" id="bestE"></div></div></div>
 
+<script>{const E=[];window.__bootErr=E;const show=t=>{const b=document.getElementById('boot');if(b){b.hidden=false;b.textContent=t}};
+window.__bootShow=show;
+addEventListener('error',e=>{E.push((e.message||'error')+(e.lineno?' @'+e.lineno:''))});
+document.getElementById('start').addEventListener('click',()=>{setTimeout(()=>{if(window.__TH)return;
+ let gl=false;try{const c=document.createElement('canvas');gl=!!(c.getContext('webgl')||c.getContext('experimental-webgl'))}catch(e){}
+ show(!window.THREE?'The 3D engine didn\'t load in this viewer. Open the file in Chrome or Samsung Internet instead.':!gl?'This browser has 3D graphics (WebGL) switched off or unsupported, so the game can\'t run. Open the file in Chrome. In Samsung Internet, check Settings → Labs/Accessibility for anything that disables graphics.':'The game hit an error while loading: '+(E.join(' | ')||'unknown')+'. Try opening the file in Chrome.')},60)})}</script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 {
@@ -273,21 +288,23 @@ const RAR=['#e6dfd2','#86e07a','#6fb4ff','#cf8cff','#ffa94d'], RARN=['Common','U
 
 /* ---------- data ---------- */
 const FLOORS=[
- {name:'The Mossy Cellars',wall:0x8a7050,floor:0x6a5a48,ceil:0x5a4028,fog:0x07050a,stone:0x7a6a58,cloth:0x6a3a2a,props:['barrel','crate','rocks','mushrooms','bones','candles','stalagmite','barrel'],hang:'root',cobweb:1,fire:0xff9a3a,crys:0x60ff9a,dust:0x6a5a48,amb:'spore'},
+ {name:'The Mossy Cellars',wall:0x837b6c,floor:0x67605a,ceil:0x54402c,fog:0x07050a,stone:0x7a6a58,cloth:0x6a3a2a,props:['barrel','crate','rocks','mushrooms','bones','candles','stalagmite','barrel'],hang:'root',cobweb:1,fire:0xff9a3a,crys:0x60ff9a,dust:0x6a5a48,amb:'spore'},
  {name:'The Bone Galleries',wall:0x9a968c,floor:0x66625a,ceil:0x3a3834,fog:0x060608,stone:0x8a867c,cloth:0x5a2a5a,props:['skullPile','bones','candles','coffin','urn','skull','bones','candles'],hang:'chain',cobweb:1,banner:['#5a2a6a','#d8c070',0],fire:0xffa040,crys:0xc0a0ff,dust:0x8a8678,amb:'dust'},
- {name:'The Drowned Forge',wall:0x5a7a62,floor:0x44564a,ceil:0x2a3a30,fog:0x03070a,stone:0x5a6a5c,cloth:0x2a4a3a,props:['anvil','barrel','puddle','brazier','crate','mushrooms','rocks','chest','puddle'],hang:'chain',fire:0xff9a3a,crys:0x60ffc0,dust:0x5a6a5c,amb:'drip'},
+ {name:'The Drowned Forge',wall:0x5a7a62,floor:0x44564a,ceil:0x2a3a30,fog:0x03070a,stone:0x5a6a5c,cloth:0x2a4a3a,props:['anvil','barrel','puddle','brazier','crate','mushrooms','rocks','urn','puddle'],hang:'chain',fire:0xff9a3a,crys:0x60ffc0,dust:0x5a6a5c,amb:'drip'},
  {name:'The Frostvein Halls',wall:0x6478a0,floor:0x4a5670,ceil:0x262c40,fog:0x03060c,stone:0x8a9ab8,cloth:0x2a3a6a,props:['crystals','snow','rocks','stalagmite','bones','brazier','urn','crystals'],hang:'ice',banner:['#24407a','#e8f0ff',1],fire:0x80c8ff,crys:0x70d8ff,dust:0xdde8ff,amb:'snow'},
- {name:"The Wyrm's Hoard",wall:0x7a3e36,floor:0x3e2622,ceil:0x2a1410,fog:0x0e0403,stone:0x4a3a40,cloth:0x6a1a14,props:['gold','chest','crystals','stalagmite','skull','brazier','gold','bones'],hang:'obs',banner:['#6a1410','#f0b030',2],fire:0xff7a2a,crys:0xff4030,dust:0x5a3a30,amb:'ember',lava:true},
+ {name:"The Wyrm's Hoard",wall:0x7a3e36,floor:0x3e2622,ceil:0x2a1410,fog:0x0e0403,stone:0x4a3a40,cloth:0x6a1a14,props:['skullPile','urn','crystals','stalagmite','skull','brazier','rocks','bones'],hang:'obs',banner:['#6a1410','#f0b030',2],fire:0xff7a2a,crys:0xff4030,dust:0x5a3a30,amb:'ember',lava:true},
 ];
 // tier → how the world is drawn
 const VIS=[
- {name:'Darkness',pr:.22,steps:2,dist:4.5,int:.55,fog:4.5,tex:0,out:0,part:0,amb:.015,col:0xff6020},
- {name:'Dim',pr:.32,steps:2,dist:10,int:1.15,fog:10,tex:0,out:1,part:0,amb:.04,col:0xff9a48},
- {name:'Fair',pr:.48,steps:3,dist:14,int:1.25,fog:14,tex:1,out:1,part:0,amb:.06,col:0xffb468},
- {name:'Clear',pr:.68,steps:3,dist:18,int:1.3,fog:18,tex:1,out:1,part:30,amb:.08,col:0xd8f4ff},
- {name:'Vivid',pr:.88,steps:4,dist:23,int:1.4,fog:23,tex:1,out:1,part:50,amb:.11,col:0xfff0c8},
- {name:'Radiant',pr:1,steps:5,dist:30,int:1.55,fog:30,tex:1,out:1,part:90,amb:.15,col:0xffe8c8},
+ {name:'No',lum:0,pr:.42,steps:3,dist:3,int:0,fog:4,det:.55,blur:1.5,out:0,amb:0,hemi:0,rim:0,spec:0,col:0xff8848}, // pitch black
+ {name:'Faint',pr:.42,steps:3,dist:5.5,int:.6,fog:5.5,det:.55,blur:1.5,out:0,amb:.02,hemi:0,rim:0,spec:0,col:0xff8848},
+ {name:'Dim',pr:.54,steps:3,dist:11,int:1.2,fog:10.5,det:.8,blur:.8,out:1,amb:.045,hemi:.01,rim:.1,spec:.2,col:0xffb070},
+ {name:'Fair',pr:.64,steps:3,dist:14,int:1.24,fog:13.5,det:.87,blur:.5,out:1,amb:.06,hemi:.03,rim:.2,spec:.3,col:0xffbc80},
+ {name:'Clear',pr:.75,steps:4,dist:17.5,int:1.27,fog:17,det:.93,blur:.25,out:1,amb:.078,hemi:.07,rim:.32,spec:.42,col:0xf2ead2},
+ {name:'Vivid',pr:.87,steps:4,dist:22,int:1.32,fog:22,det:.97,blur:.1,out:1,amb:.1,hemi:.12,rim:.44,spec:.55,col:0xffeec8},
+ {name:'Radiant',pr:1,steps:5,dist:28,int:1.4,fog:28,det:1,blur:0,out:1,amb:.13,hemi:.18,rim:.56,spec:.68,col:0xffe8c8},
 ];
+VIS.forEach(v=>{if(v.lum==null)v.lum=1});
 const MON=[
  {name:'Cave Rat',fl:[1,1],hp:10,dmg:[2,5],atk:1.08,spd:0.41,xp:2,model:'rat',col:0x9a7058},
  {name:'Gloom Bat',fl:[1,2],hp:9,dmg:[2,4],atk:0.81,spd:0.31,xp:3,model:'bat',col:0x6a5480},
@@ -309,6 +326,8 @@ const MON=[
 ];
 const BOSS={name:'Vorthrax, the Ember Wyrm',hp:1050,dmg:[36,52],atk:1.5,spd:1.05,xp:0,model:'dragon',col:0xc0302a,scale:.95,boss:1,breath:[42,62],sight:11,st:['burn',.35]};
 
+// how many blows each weapon can land before it breaks
+const WEAR={'Rusty Dagger':45,'Oak Cudgel':40,'Short Sword':55,'Hand Axe':50,'Iron Mace':60,'Boar Spear':50,'Longsword':65,'Battle Axe':60,'Morning Star':65,'Elven Saber':80,'War Hammer':70,'Frostbrand':80,'Runed Claymore':75,'Sunforged Blade':95,'Dragonbane':130,'Voidreaver':100};
 const DB=[];
 [['Rusty Dagger','dagger',[2,5],.45,1,1,1,0,0x8a7a6a],
  ['Oak Cudgel','club',[3,7],.7,2,1,1,0,0x7a5230],
@@ -326,7 +345,7 @@ const DB=[];
  ['Sunforged Blade','sword',[28,42],.7,3,5,5,3,0xffe7a0,0xffc040],
  ['Dragonbane','great',[30,46],.75,4,5,5,4,0xff9a7a,0xff4020,1],
  ['Voidreaver','axe',[34,54],.9,4,5,5,4,0x9a70d0,0xb050ff]
-].forEach(([n,m,d,cd,w,f0,f1,r,c,g,bane])=>DB.push({n,t:'weapon',m,d,cd,w,f:[f0,f1],r,c,g,bane}));
+].forEach(([n,m,d,cd,w,f0,f1,r,c,g,bane])=>DB.push({n,t:'weapon',m,d,cd,w,f:[f0,f1],r,c,g,bane,dur:WEAR[n]}));
 [['Padded Tunic',.08,1,1,0,0x8a7a5a],['Leather Jerkin',.13,1,2,0,0x7a4a2a],['Studded Leather',.18,2,3,1,0x6a4028],
  ['Chain Mail',.26,2,4,1,0xa0a8b0],['Scale Mail',.32,3,4,2,0x8aa090],['Plate Armor',.4,4,5,2,0xc8ccd4],
  ['Mithril Coat',.48,5,5,3,0xe0f0ff],['Dragonscale Mail',.55,5,5,4,0xc83a24,1]
@@ -340,24 +359,26 @@ const DB=[];
  ['Calming Draught','calm',0,1,5,0,0x60d0ff],['Elixir of Power','power',15,3,5,3,0xffc040]
 ].forEach(([n,fx,v,f0,f1,r,c])=>DB.push({n,t:'potion',fx,v,f:[f0,f1],r,c}));
 [['Scroll of Mapping','map',1,5,1],['Scroll of Light','light',2,5,1]].forEach(([n,fx,f0,f1,r])=>DB.push({n,t:'scroll',fx,f:[f0,f1],r,c:0xe8d8a8}));
-[['Pitch Torch',1,170,1,2,0],['Oil Lantern',2,240,1,3,1],['Glowstone Lamp',3,300,2,4,2],['Sunshard Lantern',4,380,3,5,3],['Phoenix Brazier',5,520,4,5,4]
+[['Pine Torch',1,250,1,5,0],['Oak Torch',2,340,1,5,0],['Oil Lantern',3,440,1,5,1],['Lunar Torch',4,560,2,5,2],['Sunshard Lantern',5,700,3,5,3],['Phoenix Brazier',6,900,4,5,4]
 ].forEach(([n,tier,burn,f0,f1,r])=>DB.push({n,t:'torch',tier,burn,f:[f0,f1],r,c:0xffa040}));
 // cursed gear: strong, with a catch. Weapons, armour, shields and rings cling to you until cleansed
-DB.push({n:'Bloodthirst Blade',t:'weapon',m:'sword',d:[14,26],cd:.6,w:3,f:[2,4],r:3,c:0x9a2030,g:0xff2040,curse:'blood',cdesc:'Heals you 3 on every hit, but every swing at empty air cuts you for 4'},
+DB.push({n:'Bloodthirst Blade',t:'weapon',m:'sword',d:[14,26],cd:.6,w:3,f:[2,4],r:3,c:0x9a2030,g:0xff2040,dur:70,curse:'blood',cdesc:'Heals you 3 on every hit, but every swing at empty air cuts you for 4'},
  {n:'Wraithmail',t:'armor',ar:.46,f:[2,4],r:3,c:0x4a5a7a,curse:'slow',cdesc:'Your steps are slow and heavy'},
  {n:'Ring of Fury',t:'ring',fx:'fury',f:[2,5],r:3,desc:'+50% weapon damage',c:0xff2040,curse:'fury',cdesc:'Your heart always runs 20 bpm faster'},
  {n:"Glutton's Band",t:'ring',fx:'glut',f:[1,4],r:2,desc:'+60 power while worn',c:0x9aff40,curse:'glut',cdesc:'Potions heal only half as much'},
  {n:'Thornwall Shield',t:'shield',blk:.32,f:[2,5],r:3,c:0x5a6a3a,curse:'thorn',cdesc:'Every block jolts your heart'},
- {n:'Hungry Lantern',t:'torch',tier:4,burn:140,f:[1,3],r:3,c:0xa050ff,curse:'hungry',cdesc:'Devours its oil fast'},
+ {n:'Hungry Lantern',t:'torch',tier:5,burn:200,f:[1,3],r:3,c:0xa050ff,curse:'hungry',cdesc:'Devours its oil fast'},
  {n:'Antidote',t:'potion',fx:'cure',v:0,f:[1,5],r:0,c:0x80e060},
  {n:'Scroll of Cleansing',t:'scroll',fx:'cleanse',f:[1,5],r:1,c:0xe8d8a8},
- {n:'Iron Key',t:'key',f:[9,9],r:1,c:0xd0a040});
+ {n:'Iron Key',t:'key',f:[9,9],r:1,c:0xd0a040},
+ {n:"Guardian's Eye",t:'key',f:[9,9],r:2,c:0xff3040});
 const TRAIT={dagger:['Quick','criticals twice as often'],club:['Stun','hits may stagger'],sword:['Parry','20% chance to deflect a melee blow'],axe:['Cleave','+60% vs armoured foes, ignores shields'],
  mace:['Stagger','35% chance to stagger, interrupting attacks'],hammer:['Crush','often staggers, ignores shields, +30% vs armoured'],spear:['Reach','strikes foes 2 tiles away'],great:['Sweep','also hits foes beside you']};
 // treasure: picked up by walking over it, worth score only
 const TREAS=[{n:'Copper coins',k:'coins',c:0xc87a40,v:[4,9],f:[1,2]},{n:'Silver coins',k:'coins',c:0xd8dde4,v:[8,16],f:[1,4]},{n:'Gold coins',k:'coins',c:0xf2c440,v:[15,30],f:[2,5]},
  {n:'Ruby',k:'gem',c:0xff3050,v:[35,60],f:[2,5]},{n:'Sapphire',k:'gem',c:0x4a8aff,v:[35,60],f:[2,5]},{n:'Emerald',k:'gem',c:0x30e070,v:[45,75],f:[3,5]},
  {n:'Silver Chalice',k:'chalice',c:0xd8dde4,v:[50,90],f:[1,4]},{n:'Jeweled Chalice',k:'chalice',c:0xf2c440,v:[90,150],f:[3,5]},{n:'Golden Crown',k:'crown',c:0xf2c440,v:[160,260],f:[4,5]}];
+const PILE={n:'Heap of gold',k:'pile',c:0xf2c440},mkPile=n=>({t:PILE,v:RI(18+n*6,34+n*10)});
 function rollTreasure(fl,big){const pool=TREAS.filter(t=>t.f[0]<=fl&&fl<=t.f[1]);let tot=0;const w=pool.map(t=>{const v=big?Math.sqrt(t.v[1]):1/Math.sqrt(t.v[1]);tot+=v;return v});
  let x=Math.random()*tot,t=pool[0];for(let i=0;i<pool.length;i++){x-=w[i];if(x<=0){t=pool[i];break}}return{t,v:Math.round(RI(t.v[0],t.v[1])*(1+(fl-1)*.15)*(big?1.5:1))}}
 const ARMD=new Set(['skeleton','knight','golem','beetle']),SHLD=new Set(['skeleton','knight']);
@@ -365,17 +386,20 @@ const sticky=it=>it&&it.def.curse&&it.def.t!=='torch'&&!it.freed;
 const byName=n=>DB.find(d=>d.n===n);
 const TYPEW={weapon:3,armor:2,shield:1.1,ring:.7,potion:2.4,scroll:1.2,torch:.5,key:0};
 const RW=[1,.8,.55,.38,.25];
+// the finer the light, the rarer it is. Going deeper helps a little, but never changes the order
+const TORW=[0,60,24,10,5,2.5,1.2],torW=(d,fl)=>d.curse?2:TORW[d.tier]*(1+(fl-1)*.25*(d.tier-1));
 function rollItem(fl,type){
- const pool=DB.filter(d=>d.f[0]<=fl&&fl<=d.f[1]&&(!type||d.t===type));
- let tot=0;const w=pool.map(d=>{const v=(type?1:TYPEW[d.t])*RW[d.r]*(d.f[1]===fl||d.f[0]===fl?1.3:1)*(d.curse?.45:1);tot+=v;return v});
+ const pool=DB.filter(d=>d.f[0]<=fl&&fl<=d.f[1]&&(!type||d.t===type||(type==='finer'&&d.t==='torch'&&d.tier>1)));
+ let tot=0;const w=pool.map(d=>{const v=d.t==='torch'?torW(d,fl)*(type?1:.02):(type?1:TYPEW[d.t])*RW[d.r]*(d.f[1]===fl||d.f[0]===fl?1.3:1)*(d.curse?.45:1);tot+=v;return v});
  let x=Math.random()*tot;for(let i=0;i<pool.length;i++){x-=w[i];if(x<=0)return mkItem(pool[i])}
  return mkItem(pool[0]);
 }
-let uid=0;const mkItem=def=>({def,id:++uid,burn:def.burn||0});
+let uid=0;const mkItem=def=>({def,id:++uid,burn:def.burn||0,dur:def.dur||0});
 
 /* ---------- renderer & scene ---------- */
 const cv=$('cv');
 const renderer=new THREE.WebGLRenderer({canvas:cv,antialias:false,powerPreference:'high-performance'});
+cv.addEventListener('webglcontextlost',e=>{e.preventDefault();window.__bootShow&&window.__bootShow('The phone\'s graphics crashed. Close other apps and reload, or try Chrome.');$('title').hidden=false},false);
 const scene=new THREE.Scene();scene.background=new THREE.Color(0);
 scene.fog=new THREE.Fog(0,2,14);
 const camera=new THREE.PerspectiveCamera(72,1,.05,90);camera.rotation.order='YXZ';scene.add(camera);
@@ -401,7 +425,7 @@ const OUT=new THREE.ShaderMaterial({uniforms:{t:{value:.011}},side:THREE.BackSid
 const LINE=new THREE.LineBasicMaterial({color:0x0a0604});
 
 /* toon material with cartoon rim light and stepped specular highlight */
-const U={rim:{value:0},rimC:{value:new THREE.Color(1,.85,.7)},spec:{value:0}};
+const U={det:{value:1},blur:{value:0},rim:{value:0},rimC:{value:new THREE.Color(1,.85,.7)},spec:{value:0}};
 function TM(c,shiny,o){
  const m=new THREE.MeshToonMaterial(Object.assign({color:c,gradientMap:GRAD},o||{}));
  if(shiny)m.defines={SHINY:''};
@@ -416,6 +440,11 @@ float sp=dot(normal,normalize(vd+vec3(-.4,.35,0.)));gl_FragColor.rgb+=uRimC*uSpe
 #include <fog_fragment>`)};
  m.customProgramCacheKey=()=>shiny?'rimS':'rim';
  return m}
+/* walls, floor and ceiling: always textured. A poor light only softens the carving and lowers its contrast */
+function TMW(tex,o){const m=TM(0xffffff,0,Object.assign({vertexColors:true,map:tex},o||{})),base=m.onBeforeCompile;
+ m.onBeforeCompile=sh=>{base(sh);sh.uniforms.uDet=U.det;sh.uniforms.uBlur=U.blur;
+  sh.fragmentShader='uniform float uDet;\nuniform float uBlur;\n'+sh.fragmentShader.replace('#include <map_fragment>','vec4 texelColor=texture2D(map,vUv,uBlur);texelColor.rgb=mix(texture2D(map,vUv,6.0).rgb,texelColor.rgb,uDet);diffuseColor*=mapTexelToLinear(texelColor);')};
+ m.customProgramCacheKey=()=>'wall';return m}
 const GLC=new Map();
 const glow=c=>{if(!GLC.has(c))GLC.set(c,new THREE.MeshBasicMaterial({color:c,fog:false}));return GLC.get(c)};
 const C3=(c,k)=>new THREE.Color(c).multiplyScalar(k);
@@ -557,9 +586,9 @@ function updPS(dt){for(const S of PS){for(let i=0;i<S.N;i++){if(S.life[i]<=0){if
 
 /* floating damage numbers */
 const FLOATS=[];
-function floatText(p,txt,col,big){const c=cvs(128,64,x=>{x.font=`800 ${big?46:38}px 'Alegreya Sans',sans-serif`;x.textAlign='center';x.textBaseline='middle';x.lineWidth=8;x.strokeStyle='#000';x.strokeText(txt,64,34);x.fillStyle=col;x.fillText(txt,64,34)});
- const t=new THREE.CanvasTexture(c),s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,depthTest:false,transparent:true,fog:false}));s.position.copy(p);s.scale.set(.7,.35,1);s.renderOrder=10;scene.add(s);FLOATS.push({s,t:0,vx:R(-.3,.3)})}
-function updFloats(dt){for(const f of FLOATS.slice()){f.t+=dt;f.s.position.y+=dt*(1.1-f.t);f.s.position.x+=f.vx*dt;const k=f.t<.12?f.t/.12:1;f.s.scale.set(.7*k*(1+Math.max(0,.15-f.t)*3),.35*k*(1+Math.max(0,.15-f.t)*3),1);f.s.material.opacity=Math.min(1,(1.1-f.t)*2);
+function floatText(p,txt,col,big){const wd=txt.length>5?3:1,c=cvs(128*wd,64,x=>{x.font=`800 ${big?46:38}px 'Alegreya Sans',sans-serif`;x.textAlign='center';x.textBaseline='middle';x.lineWidth=8;x.strokeStyle='#000';x.strokeText(txt,64*wd,34);x.fillStyle=col;x.fillText(txt,64*wd,34)});
+ const t=new THREE.CanvasTexture(c),s=new THREE.Sprite(new THREE.SpriteMaterial({map:t,depthTest:false,transparent:true,fog:false}));s.position.copy(p);s.scale.set(.7*wd,.35,1);s.renderOrder=10;scene.add(s);FLOATS.push({s,wd,t:0,vx:R(-.3,.3)})}
+function updFloats(dt){for(const f of FLOATS.slice()){f.t+=dt;f.s.position.y+=dt*(1.1-f.t);f.s.position.x+=f.vx*dt;const k=f.t<.12?f.t/.12:1;f.s.scale.set(.7*f.wd*k*(1+Math.max(0,.15-f.t)*3),.35*k*(1+Math.max(0,.15-f.t)*3),1);f.s.material.opacity=Math.min(1,(1.1-f.t)*2);
  if(f.t>1.1){scene.remove(f.s);f.s.material.map.dispose();f.s.material.dispose();FLOATS.splice(FLOATS.indexOf(f),1)}}}
 let outlinesOn=true;
 
@@ -623,33 +652,40 @@ function torchModel(d,list,fog=true){
  switch(d.tier){
  case 1:mk(g,taper([[0,-.28,0],[0,.24,0]],.025,.032,8,2),wood);for(let i=0;i<4;i++)mk(g,G.tor,cloth,[0,.13+i*.035,0],[.04,.04,.05],[Math.PI/2+R(-.2,.2),0,0]);
   mk(g,G.sph,TM(0x1a1008),[0,.27,0],[.045,.04,.045]);flame(g,[0,.25,0],.32,0xff8a2a,list,fog);break;
- case 2:mk(g,lathe([[0,0],[.08,0],[.09,.03],[.06,.05],[0,.05]],12),iron,[0,.05,0]);mk(g,lathe([[0,0],[.07,0],[.08,.02],[.03,.06],[0,.07]],12),iron,[0,.32,0]);
+ case 2:mk(g,taper([[0,-.3,0],[.008,-.05,.004],[0,.22,0]],.032,.042,9,3),TM(0x8a5a30));for(const y of[-.12,.08])mk(g,G.tor,iron,[0,y,0],[.042,.042,.05],[Math.PI/2,0,0]);
+  mk(g,lathe([[0,0],[.045,0],[.075,.07],[.07,.09],[0,.08]],10),iron,[0,.19,0]);for(let i=0;i<5;i++)mk(g,G.dod,cloth,[Math.cos(i*1.26)*.035,.27,Math.sin(i*1.26)*.035],.03);
+  flame(g,[0,.27,0],.4,0xff9a3a,list,fog);flame(g,[.02,.26,.01],.24,0xffc860,list,fog);break;
+ case 3:mk(g,lathe([[0,0],[.08,0],[.09,.03],[.06,.05],[0,.05]],12),iron,[0,.05,0]);mk(g,lathe([[0,0],[.07,0],[.08,.02],[.03,.06],[0,.07]],12),iron,[0,.32,0]);
   for(let k=0;k<4;k++){const a=k*Math.PI/2+.78;mk(g,taper([[Math.cos(a)*.075,.08,Math.sin(a)*.075],[Math.cos(a)*.085,.2,Math.sin(a)*.085],[Math.cos(a)*.065,.32,Math.sin(a)*.065]],.008,.008,5),iron)}
   {const gm=TM(0xffe8a0,0,{transparent:true,opacity:.35,emissive:0x664400});mk(g,G.cyl,gm,[0,.2,0],[.07,.22,.07])}
   mk(g,G.tor,iron,[0,.44,0],[.05,.05,.05]);mk(g,G.cyl,wood,[0,-.1,0],[.022,.3,.022]);flame(g,[0,.12,0],.16,0xffa040,list,fog);break;
- case 3:mk(g,taper([[0,-.28,0],[0,.14,0]],.022,.02,8,2),iron);for(let k=0;k<3;k++){const a=k*2.09;mk(g,taper([[0,.12,0],[Math.cos(a)*.06,.2,Math.sin(a)*.06],[Math.cos(a)*.04,.32,Math.sin(a)*.04]],.012,.004,5),iron)}
+ case 4:mk(g,taper([[0,-.28,0],[0,.14,0]],.022,.02,8,2),iron);for(let k=0;k<3;k++){const a=k*2.09;mk(g,taper([[0,.12,0],[Math.cos(a)*.06,.2,Math.sin(a)*.06],[Math.cos(a)*.04,.32,Math.sin(a)*.04]],.012,.004,5),iron)}
   {const cm=TM(0x9ff0ff,1,{emissive:0x2a7088});mk(g,G.oct,cm,[0,.25,0],[.06,.11,.06]);mk(g,G.oct,cm,[.04,.21,.02],[.025,.05,.025],[0,0,-.5])}
   {const f=flame(g,[0,.2,0],.18,0x80e8ff,list,fog);f.children[0].visible=f.children[1].visible=false}break;
- case 4:mk(g,lathe([[0,0],[.09,0],[.1,.03],[.07,.05],[0,.05]],12),gold,[0,.04,0]);mk(g,lathe([[0,0],[.09,0],[.05,.07],[.015,.12],[0,.13]],12),gold,[0,.34,0]);
+ case 5:mk(g,lathe([[0,0],[.09,0],[.1,.03],[.07,.05],[0,.05]],12),gold,[0,.04,0]);mk(g,lathe([[0,0],[.09,0],[.05,.07],[.015,.12],[0,.13]],12),gold,[0,.34,0]);
   for(let k=0;k<4;k++){const a=k*Math.PI/2+.78;mk(g,taper([[Math.cos(a)*.08,.08,Math.sin(a)*.08],[Math.cos(a)*.1,.22,Math.sin(a)*.1],[Math.cos(a)*.075,.34,Math.sin(a)*.075]],.01,.01,5),gold)}
   mk(g,G.oct,TM(0xfff2b0,1,{emissive:0x806020}),[0,.21,0],[.06,.1,.06]);mk(g,G.tor,gold,[0,.5,0],[.045,.045,.05]);mk(g,G.cyl,wood,[0,-.1,0],[.022,.3,.022]);
   {const f=flame(g,[0,.16,0],.22,0xffe890,list,fog);f.children[0].visible=f.children[1].visible=false}break;
- case 5:mk(g,taper([[0,-.3,0],[0,.16,0]],.026,.022,8,2),gold);mk(g,lathe([[0,0],[.04,0],[.14,.08],[.16,.12],[.12,.11],[0,.1]],14),gold,[0,.16,0]);
+ case 6:mk(g,taper([[0,-.3,0],[0,.16,0]],.026,.022,8,2),gold);mk(g,lathe([[0,0],[.04,0],[.14,.08],[.16,.12],[.12,.11],[0,.1]],14),gold,[0,.16,0]);
   const fm=TM(0xff7a30,0,{emissive:0x802000});for(const s of[-1,1])for(let k=0;k<3;k++)mk(g,ext(shape([[0,0],[.03,.03,.02,.11],[0,.12],[-.006,.06,0,0]]),.005,.003),k?fm:gold,[s*(.12+k*.015),.21+k*.015,0],null,[0,0,-s*(.7+k*.4)]);
   flame(g,[0,.26,0],.42,0xff6a18,list,fog);flame(g,[0,.26,0],.26,0xffd070,list,fog);break;
  }
  return g}
 
-/* first-person gauntlet gripping whatever is at its origin (grip runs along y) */
+/* first-person gauntlet gripping whatever is at its origin (grip runs along y).
+   sd = outward side. The back of the hand faces outward; fingers run from the knuckles around the far side and curl in toward the
+   middle of the screen, and the thumb crosses the near side over them, as your own hands look holding a torch and a sword */
 function gauntlet(left){
  const a=P&&P.eq.armor,ar=a?a.def.ar:0,metal=ar>=.26;
- const mat=TM(a?a.def.c:0x6a4428,metal),trim=TM(metal?0xd0a040:0x3a2414,metal),sd=left?-1:1,g=new THREE.Group();
- mk(g,taper([[0,-.03,0],[sd*.05,-.25,.13],[sd*.12,-.55,.34]],.05,.068,10),mat);
- mk(g,G.tor,trim,[sd*.03,-.17,.08],[.066,.066,.06],[-.6,0,sd*.2]);
- mk(g,G.sph,mat,[-sd*.01,-.005,-.012],[.052,.065,.055]);
- for(let k=0;k<4;k++){const y=.04-k*.026;mk(g,taper([[-sd*.01,y,-.05],[sd*.045,y,-.035],[sd*.052,y,.025],[sd*.012,y,.048]],.0165,.0135,6,6),mat);if(metal)mk(g,G.box,trim,[sd*.04,y,-.046],[.03,.018,.012])}
- mk(g,taper([[-sd*.045,-.02,-.005],[-sd*.05,.03,.035],[-sd*.015,.06,.05]],.018,.014,6,4),mat);
- if(metal)mk(g,G.box,trim,[-sd*.015,0,-.06],[.07,.08,.015]);
+ const mat=TM(a?a.def.c:0x7a5030,metal),trim=TM(metal?0xd0a040:0x3a2414,metal),sd=left?-1:1,g=new THREE.Group();
+ mk(g,taper([[sd*.028,-.035,.03],[sd*.075,-.25,.15],[sd*.15,-.55,.36]],.046,.068,10),mat);
+ mk(g,G.tor,trim,[sd*.05,-.14,.09],[.062,.062,.055],[-.95,0,sd*.2]);
+ mk(g,G.sph,mat,[sd*.038,-.002,.0],[.031,.062,.05]);mk(g,G.sph,mat,[sd*.026,-.03,.03],[.034,.04,.032]);
+ for(let k=0;k<4;k++){const y=.044-k*.0275,r=k===3?.0145:.0168;
+  mk(g,taper([[sd*.046,y,-.022],[sd*.02,y+.001,-.055],[-sd*.027,y-.002,-.046],[-sd*.05,y-.005,-.006],[-sd*.031,y-.008,.033]],r,r*.84,7,12),mat);
+  mk(g,G.sphL,metal?trim:mat,[sd*.04,y,-.04],[.017,.0145,.017])}
+ mk(g,taper([[sd*.043,-.022,.026],[sd*.026,.012,.055],[-sd*.006,.036,.06],[-sd*.03,.046,.047]],.021,.0145,7,8),mat);
+ if(metal)mk(g,G.box,trim,[sd*.064,.0,.0],[.014,.08,.07]);else mk(g,G.box,trim,[sd*.066,-.045,.03],[.012,.03,.05]);
  return bake(g)}
 
 /* ---------- items on the floor ---------- */
@@ -657,7 +693,8 @@ function itemModel(it){
  const d=it.def,g=new THREE.Group();let m;
  switch(d.t){
  case 'weapon':m=weaponModel(d);m.rotation.set(0,0,Math.PI/2);m.position.set(.3,.07,0);m.scale.setScalar(.85);g.add(m);break;
- case 'torch':m=torchModel(d,FLAMES);m.rotation.z=d.tier===1||d.tier===5?1.25:0;m.position.y=d.tier===1||d.tier===5?.08:.06;if(d.tier===3)m.position.y=.28;g.add(m);break;
+ case 'torch':{const lay=d.tier<=2||d.tier===6;m=torchModel(d,FLAMES,false);m.rotation.z=lay?1.25:0;m.position.y=lay?.08:.06;if(d.tier===4)m.position.y=.28;} // its flame can be seen from far down a dark hall
+  g.add(m);break;
  case 'armor':{const mat=TM(d.c,d.ar>=.26),tr=TM(d.fire?0xf0c040:0x3a2414,d.ar>=.26);
   mk(g,lathe([[0,0],[.17,0],[.19,.12],[.23,.34],[.22,.44],[.13,.52],[0,.53]],14),mat,[0,.06,0],[1,1,.62]);
   for(const s of[-1,1]){mk(g,G.hemi,mat,[s*.24,.48,0],[.12,.09,.13],[0,0,-s*.5]);mk(g,G.tor,tr,[s*.25,.44,0],[.11,.11,.12],[Math.PI/2,0,-s*.5])}
@@ -677,7 +714,8 @@ function itemModel(it){
  case 'scroll':{const pm=TM(0xf0e2b8),rod=TM(0x6a4024);mk(g,G.cyl,pm,[0,.07,0],[.065,.34,.065],[0,0,Math.PI/2]);
   for(const s of[-1,1]){mk(g,G.cyl,rod,[s*.19,.07,0],[.03,.05,.03],[0,0,Math.PI/2]);mk(g,G.sph,rod,[s*.225,.07,0],.03)}
   mk(g,G.tor,TM(d.fx==='map'?0x3070d0:0xd8a020),[0,.07,0],[.07,.07,.1],[0,Math.PI/2,0]);mk(g,G.cyl,TM(0xc02828),[0,.07,.07],[.03,.015,.03],[Math.PI/2,0,0]);break}
- case 'key':{const km=TM(0xd0a040,1);mk(g,G.tor,km,[-.16,.04,0],[.08,.08,.18],[Math.PI/2,0,0]);mk(g,G.cyl,km,[.04,.04,0],[.022,.32,.022],[0,0,Math.PI/2]);
+ case 'key':if(d.c===0xff3040){mk(g,G.oct,TM(0xff3040,1,{emissive:0x8a0a18}),[0,.2,0],[.12,.15,.12]);mk(g,G.sph,glow(0x200006),[0,.2,.085],[.035,.05,.03]);glowS(g,[0,.2,0],0xff2030,1,true,.8);break}
+  {const km=TM(0xd0a040,1);mk(g,G.tor,km,[-.16,.04,0],[.08,.08,.18],[Math.PI/2,0,0]);mk(g,G.cyl,km,[.04,.04,0],[.022,.32,.022],[0,0,Math.PI/2]);
   mk(g,G.box,km,[.15,.04,.045],[.03,.025,.07]);mk(g,G.box,km,[.2,.04,.04],[.03,.025,.055]);mk(g,G.sph,km,[-.06,.04,0],.035);glowS(g,[0,.08,0],0xffd070,.55,true,.7);break}
  case 'ring':mk(g,G.tor,TM(0xf0c040,1),[0,.11,0],[.09,.09,.12],[.3,0,0]);mk(g,G.oct,glow(d.c),[0,.21,.02],.04);glowS(g,[0,.2,0],d.c,.4);break;
  }
@@ -788,6 +826,15 @@ function buildMonster(def){
   break}
  case 'humanoid':humanoid(def,o,root,mats);break;
  case 'golem':golem(def,o,root);break;
+ case 'mimic':{o.type='mimic';o.h=.7;const b=new THREE.Group();b.scale.setScalar(1.45);root.add(b);o.body=b;const mt=TM(def.mt,1),half=a=>new THREE.CylinderGeometry(a,a,1,14,1,false,0,Math.PI),gum=TM(0x8a1830),tongue=TM(0xe04868);
+  mk(b,G.box,M,[0,.24,0],[.8,.36,.52]);for(const x of[-.28,.28])mk(b,G.box,mt,[x,.24,0],[.08,.38,.54]);mk(b,G.box,gum,[0,.425,0],[.7,.02,.44]);
+  for(let k=0;k<7;k++)mk(b,G.cone,mats.white,[(k-3)*.11,.49,.235],[.036,.15,.036]);for(const x of[-1,1])for(let k=0;k<3;k++)mk(b,G.cone,mats.white,[x*.36,.48,.12-k*.14],[.03,.12,.03]);
+  for(const x of[-1,1])for(const z of[-1,1])mk(b,taper([[x*.3,.1,z*.16],[x*.42,.09,z*.24],[x*.45,0,z*.3]],.06,.035,6),D);
+  o.tail=[new THREE.Group()];o.tail[0].position.set(0,.45,.05);b.add(o.tail[0]);mk(o.tail[0],taper([[0,0,-.1],[.04,.05,.2],[-.05,-.08,.42],[.03,-.24,.52]],.09,.035,8),tongue);
+  const l=new THREE.Group();l.position.set(0,.44,-.25);b.add(l);o.jaw=l;mk(l,half(.265),M,[0,0,.25],[1,.8,1],[0,0,Math.PI/2]);for(const x of[-.28,.28])mk(l,half(.28),mt,[x,0,.25],[1,.08,1],[0,0,Math.PI/2]);mk(l,G.box,gum,[0,-.01,.25],[.72,.02,.46]);
+  for(let k=0;k<6;k++)mk(l,G.cone,mats.white,[(k-2.5)*.12,-.08,.47],[.036,.17,.036],[Math.PI,0,0]);
+  for(const x of[-1,1])eyeC(l,[x*.17,.2,.4],.085,0xf0c020,mats);
+  o.anim.push(b,l,o.tail[0]);break}
  case 'wraith':wraith(def,o,root);break;
  case 'dragon':dragon(def,o,root);break;
  }
@@ -1013,6 +1060,7 @@ const SFX={
  win:()=>{[523,659,784,1047].forEach((f,i)=>tone('triangle',f,f,.5,.15,i*.18))},
  faint:()=>tone('sine',200,40,1.5,.2),
  door:()=>{vib('sawtooth',150,.75,.045,7,30,0,95);noise(.12,.3,500,'lowpass',.62)},
+ snap:()=>{noise(.06,.7,3200,'bandpass');tone('square',900,180,.12,.09);rp(5,i=>tone('triangle',R(1400,2800),R(900,1400),.12,.05,.05+i*.05));noise(.2,.4,900)},
  smash:()=>{noise(.45,.7,700);tone('sine',75,35,.35,.5);noise(.3,.3,2500,'bandpass',.05)},
  locked:()=>rp(3,i=>noise(.03,.3,1900,'bandpass',i*.07)),
  unlock:()=>{tone('triangle',520,420,.08,.2);noise(.06,.3,1200,'bandpass',.08);tone('triangle',380,300,.1,.15,.16)},
@@ -1025,6 +1073,17 @@ const SFX={
  coin:()=>{[1568,2093,2637].forEach((f,i)=>tone('triangle',f,f*1.02,.12,.07,i*.05));rp(4,i=>noise(.02,.12,6000,'highpass',.03+i*.04))},
  key:()=>[880,1320].forEach((f,i)=>tone('triangle',f,f,.18,.1,i*.08)),
  flap:()=>swell(.4,.45,320),
+ click:()=>{noise(.03,.5,1700,'bandpass');tone('square',190,120,.05,.07)},
+ spikes:()=>{noise(.12,.35,3600,'highpass');tone('triangle',1500,700,.14,.1)},
+ whoosh:()=>swell(.32,.4,700,'bandpass'),
+ dart:()=>rp(3,i=>noise(.07,.35,3000,'bandpass',i*.05)),
+ crackle:()=>{noise(.25,.45,900);rp(6,i=>noise(.03,.3,R(700,2200),'bandpass',i*.05+R(0,.03)))},
+ chest:()=>{vib('sawtooth',210,.45,.035,9,40,0,330);noise(.08,.3,600,'lowpass',.02)},
+ solve:()=>[392,494,587,784,988].forEach((f,i)=>tone('triangle',f,f,.45,.09,.25+i*.1)),
+ rune:k=>{const f=[392,494,587,784][k-1]||784;tone('sine',f,f,.7,.16);tone('triangle',f*2,f*2,.4,.04)},
+ zap:()=>{vib('square',900,.25,.05,50,400,0,200);noise(.15,.3,5000,'highpass')},
+ page:()=>rp(3,i=>noise(.05,.12,2600,'bandpass',i*.08)),
+ stoneV:()=>{swell(1.1,.4,190);vib('sawtooth',62,1,.12,6,5,.1,50)},
  rock:()=>{noise(.35,.6,500);tone('sine',60,30,.3,.45);rp(5,i=>noise(.03,.2,R(800,2000),'bandpass',.1+i*.06))},
 };
 const AMBS={
@@ -1055,6 +1114,7 @@ const VOX={
  slime:{call:v=>{tone('sine',170,52,.42,.55*v);noise(.34,.4*v,360);tone('sine',280,900,.06,.22*v,.24);tone('sine',240,780,.05,.17*v,.36);tone('sine',320,1100,.04,.12*v,.47)},
   step:v=>{noise(.22,.5*v,420);tone('sine',120,55,.2,.45*v);tone('sine',200,520,.05,.14*v,.13)}},
  spider:{call:v=>swell(.55,.2*v,5200,'highpass'),step:v=>rp(6,i=>noise(.014,.22*v,3600,'bandpass',i*.03+R(0,.01)))},
+ mimic:{call:v=>{vib('sawtooth',105,.6,.14*v,14,20,0,62);rp(4,i=>noise(.03,.4*v,1500,'bandpass',.1+i*.09))},step:v=>{noise(.07,.4*v,700);tone('triangle',240,120,.07,.2*v)}},
  beetle:{call:v=>vib('sawtooth',92,.7,.1*v,30,22),step:v=>rp(5,i=>noise(.018,.25*v,1900,'bandpass',i*.04))},
  skeleton:{call:v=>{rp(8,i=>noise(.022,.3*v,2200+R(0,1800),'bandpass',i*.05+R(0,.025)));tone('triangle',760,520,.06,.1*v,.44)},step:v=>{tone('triangle',900,620,.04,.11*v);noise(.03,.2*v,2400,'bandpass',.02)}},
  goblin:{call:v=>{rp(4,i=>vib('square',560-i*35,.11,.045*v,22,30,i*.13));swell(.5,.06*v,1500,'bandpass')},step:v=>noise(.04,.14*v,800)},
@@ -1093,19 +1153,22 @@ const wepPivot=new THREE.Group();wepPivot.position.set(.4,-.4,-.7);hand.add(wepP
 const torPivot=new THREE.Group();torPivot.position.set(-.42,-.44,-.72);hand.add(torPivot);
 const shieldPivot=new THREE.Group();shieldPivot.position.set(-.66,-.5,-.8);hand.add(shieldPivot);
 
-let vis=VIS[1],tierNow=-1;
-const RIMS=[0,0,.22,.38,.5,.62],SPECS=[0,.15,.35,.5,.6,.7];
+let vis=VIS[2],tierNow=-1;
+/* what the eye sees right now. It glides toward the current light instead of jumping */
+const VC={lum:1,pr:1,dist:11,int:1.2,fog:10,amb:.05,hemi:0,rim:.1,spec:.2,det:.8,blur:.8,col:new THREE.Color(0xffb070)},_vc=new THREE.Color(),VK=['lum','pr','dist','int','fog','amb','hemi','rim','spec','det','blur'];
+function applyVis(){cv.style.opacity=VC.lum;torchLight.distance=VC.dist;torchLight.color.copy(VC.col);amb.intensity=VC.amb;hemi.intensity=VC.hemi;U.rim.value=VC.rim;U.spec.value=VC.spec;U.det.value=VC.det;U.blur.value=VC.blur;U.rimC.value.copy(VC.col).lerp(_vc.setRGB(1,1,1),.35);
+ TRIM.opacity=.06+Math.max(0,VC.det-.75)*1.7;
+ if(Math.abs(VC.pr-prScale)>.05||(VC.pr===vis.pr&&prScale!==vis.pr)){prScale=VC.pr;resize()}}
 function setVis(force){
  const tier=P&&P.eq&&P.eq.torch?P.eq.torch.def.tier:0;
- if(tier===tierNow&&!force)return;tierNow=tier;vis=VIS[tier];
- setSteps(vis.steps);prScale=vis.pr;resize();
- scene.fog.far=vis.fog;scene.fog.near=vis.fog*.3;
- torchLight.distance=vis.dist;torchLight.color.set(vis.col);amb.intensity=vis.amb;hemi.intensity=tier>=4?(tier-3)*.12:0;
- U.rim.value=RIMS[tier];U.spec.value=SPECS[tier];U.rimC.value.set(vis.col).lerp(new THREE.Color(1,1,1),.35);
+ if(tier===tierNow&&!force)return;tierNow=tier;vis=VIS[tier];setSteps(vis.steps);
+ if(force){for(const k of VK)VC[k]=vis[k];VC.col.set(vis.col);prScale=-1;applyVis();scene.fog.far=VC.fog;scene.fog.near=VC.fog*.3}
  outlinesOn=!!vis.out;scene.traverse(c=>{if(c.userData.out)c.visible=outlinesOn});
- if(world.userData.mats)for(const[m,base]of world.userData.mats){m.map=vis.tex?m.userData.tex:null;m.emissiveMap=vis.tex?m.userData.emap||null:null;m.color.set(vis.tex?0xffffff:base);m.needsUpdate=true}
  if(state==='play')$('gtv').textContent='· '+vis.name+' vision';
 }
+function updVis(dt){const k=1-Math.exp(-dt*1.9);let moving=false;for(const q of VK){const d=vis[q]-VC[q];if(d){moving=true;VC[q]=Math.abs(d)<.004?vis[q]:VC[q]+d*k}}
+ if(moving){VC.col.lerp(_vc.set(vis.col),k);applyVis()}}
+const TRIM=new THREE.MeshBasicMaterial({color:0xffc070,transparent:true,opacity:.1,depthWrite:false}); // glint around traps: a better light shows it more clearly
 function genMap(n){
  const g=[...Array(MH)].map(()=>Array(MW).fill(1)),rooms=[];
  const fits=(x,y,w,h)=>rooms.every(r=>x+w+1<r.x||r.x+r.w+1<x||y+h+1<r.y||r.y+r.h+1<y);
@@ -1126,49 +1189,58 @@ function genMap(n){
  let far=rooms[0],fd=-1;for(const r of rooms){if(r===hall)continue;const v=d[r.cy*MW+r.cx];if(v<999&&v>fd){fd=v;far=r}}
  if(hall){m.start={x:far.cx,y:far.cy}}else{m.start=src;m.stairs={x:far.cx,y:far.cy}}
  const inR=(x,y)=>rooms.some(r=>x>=r.x&&x<r.x+r.w&&y>=r.y&&y<r.y+r.h);
- // a sealed 3x3 vault, reached by a short passage that ends in a locked door
- let vault=null;const doors=[];
- for(let t=0;t<400&&!vault;t++){const x=RI(2,MW-5),y=RI(2,MH-5);let ok=true;
-  for(let j=y-1;j<=y+3&&ok;j++)for(let i=x-1;i<=x+3;i++)if(g[j][i]!==1){ok=false;break}
+ // sealed 3x3 chambers, each reached by a short passage that ends in a locked door or a puzzle gate
+ const doors=[],keep=new Set();
+ const chamber=()=>{for(let t=0;t<500;t++){const x=RI(2,MW-5),y=RI(2,MH-5);let ok=true;
+  for(let j=y-1;j<=y+3&&ok;j++)for(let i=x-1;i<=x+3;i++)if(g[j][i]!==1||keep.has(i+j*MW)){ok=false;break}
   if(!ok)continue;const[dx,dy]=DIRS[RI(0,3)];let L=0;
-  for(let k=2;k<=7;k++){const cx=x+1+dx*k,cy=y+1+dy*k;if(cx<1||cy<1||cx>MW-2||cy>MH-2)break;if(g[cy][cx]===0){L=k-1;break}}
-  if(L<2)continue;
+  for(let k=2;k<=8;k++){const cx=x+1+dx*k,cy=y+1+dy*k;if(cx<1||cy<1||cx>MW-2||cy>MH-2||keep.has(cx+cy*MW))break;if(g[cy][cx]===0){L=k-1;break}}
+  if(L<2)continue;const ex=x+1+dx*(L+1),ey=y+1+dy*(L+1);if(hall&&ex>=hall.x&&ex<hall.x+hall.w&&ey>=hall.y&&ey<hall.y+hall.h)continue;
   for(let j=y;j<y+3;j++)for(let i=x;i<x+3;i++)g[j][i]=0;for(let k=2;k<=L;k++)g[y+1+dy*k][x+1+dx*k]=0;
-  vault={x,y,w:3,h:3,cx:x+1,cy:y+1};doors.push({x:x+1+dx*2,y:y+1+dy*2,ns:dy!==0,locked:true})}
+  for(let j=y-1;j<=y+3;j++)for(let i=x-1;i<=x+3;i++)keep.add(i+j*MW);
+  return{x,y,w:3,h:3,cx:x+1,cy:y+1,dx,dy,gx:x+1+dx*2,gy:y+1+dy*2,fx:x+1+dx*3,fy:y+1+dy*3}}return null};
+ const vault=chamber();if(vault)doors.push({x:vault.gx,y:vault.gy,ns:vault.dy!==0,locked:true});
+ // puzzle rooms. If the rock is too crowded for a chamber, a one-tile alcove does the job
+ const seals=[];for(let i=0,want=n===1?2:3;i<want;i++){const c=chamber();if(c)seals.push({x:c.gx,y:c.gy,ns:c.dy!==0,dx:c.dx,dy:c.dy,cx:c.cx,cy:c.cy,fx:c.fx,fy:c.fy,room:true})}
+ for(let t=0;t<900&&seals.length<(n===1?2:3);t++){const x=RI(2,MW-3),y=RI(2,MH-3);if(g[y][x]!==1||keep.has(x+y*MW))continue;const[dx,dy]=pick(DIRS),fx=x-dx,fy=y-dy,ax=x+dx,ay=y+dy; // d points into the rock
+  if(ax<1||ay<1||ax>MW-2||ay>MH-2||g[fy][fx]!==0||keep.has(fx+fy*MW)||g[ay][ax]!==1||g[y+dx][x-dy]!==1||g[y-dx][x+dy]!==1||g[ay+dy][ax+dx]!==1||g[ay+dx][ax-dy]!==1||g[ay-dx][ax+dy]!==1)continue;
+  if(hall&&fx>=hall.x&&fx<hall.x+hall.w&&fy>=hall.y&&fy<hall.y+hall.h)continue;
+  g[ay][ax]=0;for(const[a,b]of[[ax,ay],[x,y],...DIRS.map(v=>[ax+v[0],ay+v[1]])])keep.add(a+b*MW);seals.push({x,y,ns:dy!==0,dx:-dx,dy:-dy,cx:ax,cy:ay,fx,fy,room:false})}
+ for(const q of seals)g[q.y][q.x]=5;
  // wooden doors where corridors meet rooms
  for(let y=1;y<MH-1;y++)for(let x=1;x<MW-1;x++){if(g[y][x]||inR(x,y))continue;
   const ns=!g[y-1][x]&&!g[y+1][x]&&g[y][x-1]&&g[y][x+1],ew=!g[y][x-1]&&!g[y][x+1]&&g[y-1][x]&&g[y+1][x];if(!ns&&!ew)continue;
   if(!(ns?(inR(x,y-1)||inR(x,y+1)):(inR(x-1,y)||inR(x+1,y))))continue;
-  if(doors.some(d=>Math.abs(d.x-x)+Math.abs(d.y-y)<3))continue;
+  if(doors.some(d=>Math.abs(d.x-x)+Math.abs(d.y-y)<3)||seals.some(d=>Math.abs(d.x-x)+Math.abs(d.y-y)<3))continue;
   if(Math.random()<.42)doors.push({x,y,ns:!!ns})}
  // hollow walls hiding a one-tile alcove
  const secrets=[];
- for(let t=0;t<600&&secrets.length<2;t++){const x=RI(2,MW-3),y=RI(2,MH-3);if(g[y][x]!==1)continue;const[dx,dy]=pick(DIRS);
+ for(let t=0;t<600&&secrets.length<2;t++){const x=RI(2,MW-3),y=RI(2,MH-3);if(g[y][x]!==1||keep.has(x+y*MW))continue;const[dx,dy]=pick(DIRS);
   const fx=x-dx,fy=y-dy,ax=x+dx,ay=y+dy;if(ax<1||ay<1||ax>MW-2||ay>MH-2||g[fy][fx]!==0||g[ay][ax]!==1)continue;
-  if(g[y+dx][x-dy]!==1||g[y-dx][x+dy]!==1)continue;
+  if(keep.has(ax+ay*MW)||g[y+dx][x-dy]!==1||g[y-dx][x+dy]!==1)continue;
   if(g[ay+dy][ax+dx]!==1||g[ay+dx][ax-dy]!==1||g[ay-dx][ax+dy]!==1)continue;
   if(doors.some(d=>Math.abs(d.x-fx)+Math.abs(d.y-fy)<2)||secrets.some(q=>Math.abs(q.x-x)+Math.abs(q.y-y)<8))continue;
   if(hall&&x>=hall.x-1&&x<=hall.x+hall.w&&y>=hall.y-1&&y<=hall.y+hall.h)continue;
   g[ay][ax]=0;g[y][x]=4;secrets.push({x,y,ax,ay,fx,fy,d:DIRS.findIndex(v=>v[0]===dx&&v[1]===dy)})}
  for(const d of doors)g[d.y][d.x]=d.locked?3:2;
- Object.assign(m,{doors,vault,secrets});
+ Object.assign(m,{doors,vault,secrets,seals});planFloor(m,n);
  return m}
 function bfs(m,sx,sy,dp){const d=new Int16Array(MW*MH).fill(999);const q=[sx+sy*MW];d[q[0]]=0;
- for(let h=0;h<q.length;h++){const i=q[h],x=i%MW,y=(i/MW)|0;for(const[dx,dy]of DIRS){const nx=x+dx,ny=y+dy;const c=m.g[ny]&&m.g[ny][nx];if(c!==0&&!(dp&&c===2))continue;const j=nx+ny*MW;if(d[j]>d[i]+1){d[j]=d[i]+1;q.push(j)}}}
+ for(let h=0;h<q.length;h++){const i=q[h],x=i%MW,y=(i/MW)|0;for(const[dx,dy]of DIRS){const nx=x+dx,ny=y+dy;const c=m.g[ny]&&m.g[ny][nx];if(c!==0&&!(dp&&c===2))continue;const j=nx+ny*MW;if(m.solid&&m.solid[j])continue;if(d[j]>d[i]+1){d[j]=d[i]+1;q.push(j)}}}
  return d}
-const isFloor=(x,y)=>map.g[y]&&map.g[y][x]===0;
+const isFloor=(x,y)=>map.g[y]&&map.g[y][x]===0&&!map.solid[x+y*MW];
 const monAt=(x,y)=>mons.find(m=>!m.dead&&!m.fly&&m.x===x&&m.y===y);
 const inHall=(x,y)=>{const h=map&&map.hall;return !!h&&x>=h.x&&x<h.x+h.w&&y>=h.y&&y<h.y+h.h};
 const doorAt=(x,y)=>map.doors.find(d=>d.x===x&&d.y===y),secretAt=(x,y)=>map.secrets.find(q=>q.x===x&&q.y===y);
 function buildDist(){distF=bfs(map,P.x,P.y,true)}
 function los(x0,y0,x1,y1){const n=Math.max(Math.abs(x1-x0),Math.abs(y1-y0))*3;for(let i=1;i<n;i++){const t=i/n,x=Math.round(x0+(x1-x0)*t),y=Math.round(y0+(y1-y0)*t);if(map.g[y][x]&&!(x===x1&&y===y1))return false}return true}
-function explore(){const r=2+(P.eq.torch?P.eq.torch.def.tier:0);for(let y=P.y-r;y<=P.y+r;y++)for(let x=P.x-r;x<=P.x+r;x++){if(x<0||y<0||x>=MW||y>=MH)continue;if(los(P.x,P.y,x,y))explored[x+y*MW]=1}}
+function explore(){const r=1+(P.eq.torch?P.eq.torch.def.tier:0);for(let y=P.y-r;y<=P.y+r;y++)for(let x=P.x-r;x<=P.x+r;x++){if(x<0||y<0||x>=MW||y>=MH)continue;if(los(P.x,P.y,x,y))explored[x+y*MW]=1}}
 
 /* ---------- player ---------- */
 function newPlayer(){
- P={x:0,y:0,dir:0,yaw:0,tyaw:0,from:new V3(),to:new V3(),mt:1,power:60,dmg:0,ex:0,beat:0,faint:0,cd:0,swing:1,lastHit:-9,inv:[],eq:{},kills:0,calm:0,fear:0,gold:0,cond:0,strain:0,st:{poison:0,chill:0,burn:0},secrets:0,vaults:0,look:0,t0:0,dead:false,shake:0,bob:0};
+ P={x:0,y:0,dir:0,yaw:0,tyaw:0,from:new V3(),to:new V3(),mt:1,power:60,dmg:0,ex:0,beat:0,faint:0,cd:0,swing:1,lastHit:-9,inv:[],eq:{},kills:0,calm:0,fear:0,gold:0,cond:0,strain:0,st:{poison:0,chill:0,burn:0},secrets:0,vaults:0,puzzles:0,chests:0,look:0,t0:0,dead:false,shake:0,bob:0};
  const add=n=>{const it=mkItem(byName(n));P.inv.push(it);return it};
- equip(add('Rusty Dagger'),1);const t=add('Pitch Torch');t.burn=200;equip(t,1);add('Minor Healing Draught');
+ equip(add('Rusty Dagger'),1);const t=add('Pine Torch');equip(t,1);add('Minor Healing Draught');
 }
 const maxP=()=>P.power+(ringFx('vigor')?40:0)+(ringFx('glut')?60:0);
 const ringFx=f=>P.eq.ring&&P.eq.ring.def.fx===f;
@@ -1189,7 +1261,7 @@ function equip(it,quiet){
  if(s==='key')return;P.eq[s]=it;
  if(it.def.curse&&!it.freed&&!quiet&&s!=='torch'){msg('A cold whisper binds the '+it.def.n+' to you. Cursed!','#ff7a96');SFX.cursed()}
  if(s==='weapon'){if(wepMesh)wepPivot.remove(wepMesh);wepMesh=bake(weaponModel(it.def));wepMesh.rotation.set(-.3,0,-.28);wepPivot.add(wepMesh)}
- if(s==='torch'){if(torchMesh)torPivot.remove(torchMesh);HFLAMES.length=0;torchMesh=bake(torchModel(it.def,HFLAMES,false));torchMesh.rotation.set(-.12,0,.16);torchMesh.scale.setScalar(it.def.tier>=3?.62:.78);torPivot.add(torchMesh);setVis()}
+ if(s==='torch'){if(torchMesh)torPivot.remove(torchMesh);HFLAMES.length=0;torchMesh=bake(torchModel(it.def,HFLAMES,false));torchMesh.rotation.set(-.12,0,.16);torchMesh.scale.setScalar(it.def.tier>=4?.62:.78);torPivot.add(torchMesh);setVis()}
  if(s==='shield'){shieldPivot.clear();const m=itemModel(it);m.rotation.set(.25,.9,0);m.scale.setScalar(.9);shieldPivot.add(m)}
  if(s==='armor'||!gauR)rebuildHands();
  setOut(hand);
@@ -1208,7 +1280,7 @@ function take(){
 function useItem(it){
  const d=it.def;
  if(['weapon','armor','shield','ring','torch'].includes(d.t)){equip(it);return}
- if(d.t==='key'){msg('Walk into a locked door to use the key.');return}
+ if(d.t==='key'){msg(d.n==='Iron Key'?'Walk into a locked door to use the key.':'It stares at you. A stone guardian is missing this.');return}
  if(d.t==='potion'){
   if(d.fx==='heal'){P.dmg=Math.max(0,P.dmg-d.v*(ringFx('glut')?.5:1));P.st.poison=0;msg('You drink the '+d.n+'. Your heart steadies.'+(ringFx('glut')?' The Glutton\'s Band drinks half.':''),'#ff8a9a')}
   if(d.fx==='cure'){P.st.poison=0;P.st.chill=0;P.st.burn=0;msg('The antidote washes the venom and chill from your blood.','#a8ff8a')}
@@ -1231,11 +1303,12 @@ function quickHeal(){const hs=P.inv.filter(i=>i.def.fx==='heal').sort((a,b)=>a.d
 const busy=()=>P.mt<1||Math.abs(P.tyaw-P.yaw)>.12;
 function act(a){
  if(state!=='play')return;
+ if(!$('ask').hidden)return;
  if(a==='inv'){toggleInv();return}
  if(a==='map'){toggleMap();return}
  if(paused||P.faint>0||trans>0||P.dead)return;
  if(a==='atk'){attack();return}
- if(a==='get'){take();return}
+ if(a==='get'){if(!gitems.some(g=>g.x===P.x&&g.y===P.y)&&!busy()&&useAhead())return;take();return}
  if(a==='heal'){quickHeal();return}
  if(a==='down'){descend();return}
  if(busy()){queued=a;return}
@@ -1244,27 +1317,46 @@ function act(a){
  const d={fw:P.dir,bk:(P.dir+2)%4,sl:(P.dir+3)%4,sr:(P.dir+1)%4}[a];if(d==null)return;
  const nx=P.x+DIRS[d][0],ny=P.y+DIRS[d][1];
  const cell=map.g[ny]&&map.g[ny][nx];
- if(cell===2||cell===3){const dr=doorAt(nx,ny);if(cell===3){const k=P.inv.find(i=>i.def.t==='key');if(!k){msg('The door is locked. Somewhere on this floor there is a key.','#e0b060');SFX.locked();dr.shake=1;return}
+ if(cell===2||cell===3){const dr=doorAt(nx,ny);if(cell===3){const k=P.inv.find(i=>i.def.n==='Iron Key');if(!k){msg('The door is locked. Somewhere on this floor there is a key.','#e0b060');SFX.locked();dr.shake=1;return}
    P.inv.splice(P.inv.indexOf(k),1);dr.locked=false;P.vaults++;msg('The '+k.def.n+' turns with a heavy clunk. The vault door swings open.','#ffd070');SFX.unlock()}
   openDoor(dr,P.x,P.y);updPrompt();return}
  if(cell===4){openSecret(secretAt(nx,ny));updPrompt();return}
+ if(a==='fw'&&useAhead())return;
  if(!isFloor(nx,ny)){P.shake=.08;return}
  if(monAt(nx,ny)){msg('Something blocks your way!');return}
  P.from.set(P.x*TS,0,P.y*TS);P.x=nx;P.y=ny;P.to.set(nx*TS,0,ny*TS);P.mt=0;exert(1);SFX.step();
- grabGold();
- if(tierNow>=2)for(let i=0;i<5;i++)emit(PN,nx*TS+R(-.3,.3),.05,ny*TS+R(-.3,.3),R(-.3,.3),R(.2,.5),R(-.3,.3),FLOORS[floorN-1].dust,.12,.7,.3,2);
- buildDist();explore();updPrompt()}
-const BLOOD={skeleton:[0xeee3c2,0xc8bca0],slime:null,golem:[0x9a9488,0x6a6458,0xff8a30],wraith:[0x9fe8ff,0x6070c0],beetle:[0xffa020,0x6a3010]};
+ grabGold();stepOn(nx,ny);if(trans>0||P.dead)return;
+ if(tierNow>=3)for(let i=0;i<5;i++)emit(PN,nx*TS+R(-.3,.3),.05,ny*TS+R(-.3,.3),R(-.3,.3),R(.2,.5),R(-.3,.3),FLOORS[floorN-1].dust,.12,.7,.3,2);
+ buildDist();explore();supply();updPrompt()}
+const BLOOD={mimic:[0x8a5a32,0x5a3820,0xb01838],skeleton:[0xeee3c2,0xc8bca0],slime:null,golem:[0x9a9488,0x6a6458,0xff8a30],wraith:[0x9fe8ff,0x6070c0],beetle:[0xffa020,0x6a3010]};
 function bloodOf(m){const k=m.def.kind||m.def.model;if(k==='slime')return[m.def.col,0xffffff];return BLOOD[k]||[0xb01818,0x701010,0xd02a2a]}
 function hitPos(m){const r=m.o.root,p=new V3(r.position.x,(m.o.h||.8)*(m.def.scale||1)*(m.o.type==='hum'?1.15:1),r.position.z);return p.lerp(camera.position.clone().setY(p.y),.25)}
 function attack(){
- if(P.cd>0||!P.eq.weapon){if(!P.eq.weapon&&P.cd<=0){msg('You have no weapon! Equip one from your pack (I).');P.cd=.5}return}
- const w=P.eq.weapon.def;P.cd=w.cd*(P.st.chill>0?1.35:1);P.swing=0;exert(w.w*3.4);
+ if(P.cd>0)return;const w=P.eq.weapon?P.eq.weapon.def:fists();P.cd=w.cd*(P.st.chill>0?1.35:1);P.swing=0;exert(w.w*3.4);
  const[dx,dy]=DIRS[P.dir];let m=monAt(P.x+dx,P.y+dy);
  if(!m&&w.m==='spear'&&isFloor(P.x+dx,P.y+dy))m=monAt(P.x+dx*2,P.y+dy*2);
  const side=w.m==='great'?[(P.dir+1)%4,(P.dir+3)%4].map(d=>monAt(P.x+DIRS[d][0],P.y+DIRS[d][1])).filter(Boolean):[];
  if(!m&&!side.length){SFX.swing();if(w.curse==='blood'&&!P.dead){P.dmg+=4;P.lastHit=T;floatText(camera.position.clone().add(new V3(0,-.3,-.8).applyQuaternion(camera.quaternion)),'-4','#ff4060');if(P.dmg>=maxP())die({cause:'blade'})}return}
- if(m)strike(m,w,1);side.forEach(q=>strike(q,w,.6))}
+ if(m)strike(m,w,1);side.forEach(q=>strike(q,w,.6));wear()}
+const fists=()=>({n:'Bare hands',t:'weapon',m:'fist',d:[floorN,floorN*2+1],cd:.45,w:1.5});
+// every blow that lands wears the weapon. When it breaks you draw the best spare in your pack, or fight on with your fists
+function wear(){const it=P.eq.weapon;if(!it)return;it.dur--;const mx=it.def.dur;
+ if(it.dur===Math.ceil(mx*.25))msg('Cracks are spreading through your '+it.def.n+'.','#ffc080');else if(it.dur===5)msg('Your '+it.def.n+' is about to break!','#ff8a5a');
+ if(it.dur<=0){P.inv.splice(P.inv.indexOf(it),1);P.eq.weapon=null;if(wepMesh){wepPivot.remove(wepMesh);wepMesh=null}SFX.snap();P.shake=.2;
+  burst(PA,camera.position.clone().add(new V3(.25,-.15,-.8).applyQuaternion(camera.quaternion)),26,[0xffffff,it.def.c,0xa0a8b0],2.6,.05,.7,5);
+  const nx=P.inv.filter(i=>i.def.t==='weapon'&&(!i.def.curse||i.freed)).sort((a,b)=>wScore(b.def)-wScore(a.def))[0];
+  if(nx){equip(nx,1);P.cd=Math.max(P.cd,.6);msg('Your '+it.def.n+' breaks! You draw your '+nx.def.n+'.','#ff9a6a')}else msg('Your '+it.def.n+' breaks! You have only your fists. Find another weapon!','#ff6a6a')}
+ updGear()}
+// keeps the dungeon fair: as your light runs low, a pine torch lies somewhere just ahead. The same goes for your last weapon
+let supT=0,supW=0,sniff=0;
+function dropAhead(it){const c=[];for(let y=1;y<MH-1;y++)for(let x=1;x<MW-1;x++){const i=x+y*MW,d=distF[i];if(d<4||d>13||!isFloor(x,y)||map.used.has(i)||monAt(x,y)||inHall(x,y)||gitems.some(g=>g.x===x&&g.y===y)||los(P.x,P.y,x,y))continue;c.push({x,y,s:(explored[i]?20:0)+Math.abs(d-8)+Math.random()*3})}
+ if(!c.length)return false;c.sort((a,b)=>a.s-b.s);dropItem(it,c[0].x,c[0].y);return true}
+function supply(){let L=0,W=0;for(const i of P.inv){if(i.def.t==='torch')L+=i.burn;if(i.def.t==='weapon')W+=i.dur}
+ const near=(t,r)=>gitems.some(g=>g.it.def.t===t&&!g.it.def.curse&&distF[g.x+g.y*MW]<=r);
+ if(L<140&&T>supT&&!near('torch',L<=0?9:14)&&dropAhead(mkItem(byName('Pine Torch'))))supT=T+20;
+ if(W<14&&T>supW&&!near('weapon',18)){let w;do w=rollItem(floorN,'weapon');while(w.def.curse);if(dropAhead(w))supW=T+60}
+ if(!P.eq.torch&&--sniff<=0){const c=gitems.filter(g=>g.it.def.t==='torch'&&distF[g.x+g.y*MW]<30).sort((a,b)=>distF[a.x+a.y*MW]-distF[b.x+b.y*MW])[0];if(c&&distF[c.x+c.y*MW]>0){const b=bfs(map,c.x,c.y,true),d=[0,1,2,3].sort((a,e)=>b[P.x+DIRS[a][0]+(P.y+DIRS[a][1])*MW]-b[P.x+DIRS[e][0]+(P.y+DIRS[e][1])*MW])[0];
+   msg('You smell burning pitch '+['straight ahead','to your right','behind you','to your left'][(d-P.dir+4)%4]+'.','#e0b070');sniff=3}}}
 function strike(m,w,mul){
  const k=m.def.kind||m.def.model,hp=hitPos(m);m.awake=true;
  if(SHLD.has(k)&&w.m!=='axe'&&w.m!=='hammer'&&Math.random()<.22){m.flash=.35;SFX.block();floatText(hp.clone().add(new V3(0,.25,0)),'Blocked','#b8d0f0');burst(PA,hp,10,[0xffffff,0xc8d8ff],2.5,.04,.3);return}
@@ -1284,7 +1376,9 @@ function killMon(m){m.dead=true;m.dt=0;P.kills++;SFX.die();
  const gain=Math.max(1,Math.round(m.def.xp*.25));
  if(m.def.boss){msg('Vorthrax crashes to the ground. The Ember Wyrm is slain!','#ffd060');P.gold+=1000;SFX.coin();setTimeout(()=>msg('You claim the Ember Wyrm\'s hoard: +1000 gold!','#ffd86a'),900);for(let i=0;i<4;i++)setTimeout(()=>burst(PA,hp.clone().add(new V3(R(-1,1),R(-.5,1),R(-1,1))),60,[0xff8a20,0xffe080,0xff4010],5,.14,1.2,-1),i*250);setTimeout(()=>endGame(true),2600);smokeK=0;hazards.forEach(h=>h.mks.forEach(q=>world.remove(q.g)));hazards=[];return}
  P.power+=gain;msg('The '+m.def.name+' is slain. Power +'+gain+'.','#e8d8b8');floatText(hp.clone().add(new V3(0,.6,0)),'+'+gain+' power','#ffd060');
- if(Math.random()<.1+floorN*.02)dropItem(rollItem(floorN),m.x,m.y);
+ if(m.carry){dropItem(m.carry,m.x,m.y);m.carry=null;msg('Something red and glittering rolls free.','#ff9a90')}
+ if(m.hoard){const v=[0,60,110,170,260][floorN-1]||40;P.gold+=v;P.chests++;SFX.coin();burst(PA,hp,50,[0xffe080,0xffb030],3.5,.07,1,4,1);floatText(hp.clone().add(new V3(0,1,0)),'+'+v+' gold','#ffd86a',true);msg('The Mimic bursts, spilling every coin it ever swallowed: +'+v+' gold!','#ffd86a');dropItem(rollItem(Math.min(5,floorN+1)),m.x,m.y)}
+ if(!m.hoard&&Math.random()<.1+floorN*.02)dropItem(rollItem(floorN),m.x,m.y);
  if(Math.random()<.3+floorN*.04)dropGold(rollTreasure(floorN),m.x,m.y)}
 function hurt(raw,src,fire){
  if(P.dead||trans>0)return;
@@ -1300,8 +1394,11 @@ function die(src){P.dead=true;SFX.faint();msg('Your heart stops.','#ff5a5a');
  const d=$('dark');$('darkt').textContent='Your heart falls silent…';d.style.opacity=1;setTimeout(()=>endGame(false,src),2200)}
 function descend(){
  if(!map.stairs||P.x!==map.stairs.x||P.y!==map.stairs.y){msg(map.stairs?'There is no way down here. Find the glowing ladder.':'There is no way further down. Only the dragon remains.');return}
- trans=1;SFX.stairs();$('darkt').textContent='Descending to floor '+(floorN+1)+'…';$('dark').style.opacity=1;
- setTimeout(()=>{P.power+=10;buildFloor(floorN+1);msg(['','','Bones crunch underfoot. The air smells of old graves.','Water drips somewhere. Something large breathes in the dark.','Frost creeps across the stone. The things here are strong.','Heat rolls up from below. You hear the slow breathing of something enormous.'][floorN],'#ffcf9a');
+ if(map.grate){msg('An iron grate bars the ladder. Somewhere on this floor there is a lever.','#e0b060');SFX.locked();clue('grate','The ladder is barred: find the lever that opens the grate');return}
+ goDown('Descending to floor '+(floorN+1)+'…')}
+function goDown(txt,fell){
+ trans=1;fell?(SFX.smash(),SFX.rock()):SFX.stairs();$('darkt').textContent=txt;$('dark').style.opacity=1;
+ setTimeout(()=>{P.power+=10;P.inv=P.inv.filter(i=>i.def.n!=="Guardian's Eye");buildFloor(floorN+1);if(fell){P.dmg=Math.min(maxP()*.9,P.dmg+4+floorN*4);P.shake=.5;msg('You crash down in a shower of rubble, bruised but alive.','#ffb070')}msg(['','','Bones crunch underfoot. The air smells of old graves.','Water drips somewhere. Something large breathes in the dark.','Frost creeps across the stone. The things here are strong.','Heat rolls up from below. You hear the slow breathing of something enormous.'][floorN],'#ffcf9a');
   setTimeout(()=>{$('dark').style.opacity=0;trans=0},350)},700)}
 
 /* ---------- monsters ---------- */
@@ -1336,7 +1433,7 @@ function updMon(m,dt){
  m.lunge=Math.max(0,m.lunge-dt*3.2);m.flash=Math.max(0,m.flash-dt*5);m.jaw=Math.max(0,m.jaw-dt*.9);
  animMon(m,dt,moving);
  for(const mt of o.mats)mt.emissive.copy(mt.userData.e0).lerp(_c.setRGB(1,1,1),m.flash*.85);
- if(m.def.model==='dragon'&&Math.random()<dt*3&&tierNow>=2){const h=o.headG;h.getWorldPosition(_v);emit(PN,_v.x,_v.y+.1,_v.z,R(-.1,.1),.5,R(-.1,.1),0x3a3030,.25*(m.def.scale||1)*2,1.4,-.2,.5)}
+ if(m.def.model==='dragon'&&Math.random()<dt*3&&tierNow>=3){const h=o.headG;h.getWorldPosition(_v);emit(PN,_v.x,_v.y+.1,_v.z,R(-.1,.1),.5,R(-.1,.1),0x3a3030,.25*(m.def.scale||1)*2,1.4,-.2,.5)}
 }
 function animMon(m,dt,moving){
  const o=m.o,t=T+m.face,ii=o.inner;
@@ -1363,6 +1460,7 @@ function animMon(m,dt,moving){
   ii.position.y=o.fl+Math.sin(t*16)*.05-W*.2;if(o.headG)o.headG.rotation.x=-W*.3;break}
  case 'slime':{const hop=Math.abs(Math.sin(t*(moving?7:3)));let sx=1+Math.sin(t*6)*.05+hop*.05,sy=1-hop*.08;if(W>0){sx=1+W*.25;sy=1-W*.3}if(S>0){sy=1+S*.25;sx=1-S*.12}
   o.blob.scale.set(sx,sy,sx+S*.3);o.blob.position.z=S*.25;break}
+ case 'mimic':{const hop=Math.abs(Math.sin(t*(moving?9:3)));o.body.position.y=hop*(moving?.22:.03);o.body.rotation.z=Math.sin(t*4.5)*(moving?.12:.03);o.body.rotation.x=-W*.25+S*.2;o.jaw.rotation.x=-(.3+Math.abs(Math.sin(t*5))*.3+W*.8-S*.35);o.tail[0].rotation.set(Math.sin(t*6)*.2-W*.5,Math.sin(t*4)*.4,0);break}
  case 'wraith':{o.body.rotation.z=Math.sin(t*1.3)*.05;o.body.rotation.x=-W*.15+S*.2;
   o.arms.forEach(({sh,el,sd},i)=>{let x=-.35+Math.sin(t*2+i)*.12;if(m.wind>0)x=-2.2*W;else if(S>0)x=-.35*(1-S)-1*S;sh.rotation.x=x;sh.rotation.z=sd*.15;el.rotation.x=-.3});
   o.headG.rotation.y=Math.sin(t*.8)*.2;
@@ -1466,7 +1564,7 @@ function updLights(dt){
  DYN.forEach((L,i)=>{const on=!!L.userData.src,tgt=on?(.9+Math.sin(T*11+i*3)*.08+Math.random()*.06):0;L.intensity+=(tgt-L.intensity)*Math.min(1,dt*6)});
  if(map.hall)hallLight.intensity=1+Math.sin(T*2.1)*.15+Math.sin(T*5.3)*.08}
 function ambient(dt){
- if(tierNow<3)return;const f=FLOORS[floorN-1].amb,c=camera.position;ambT+=dt*(tierNow-1)*6;
+ if(tierNow<4)return;const f=FLOORS[floorN-1].amb,c=camera.position;ambT+=dt*(tierNow-2)*6;
  while(ambT>1){ambT-=1;const x=c.x+R(-6,6),z=c.z+R(-6,6);
   if(f==='spore')emit(PA,x,R(.2,2),z,R(-.1,.1),R(.05,.2),R(-.1,.1),0x80ff90,.05,4,0,.2);
   else if(f==='dust')emit(PN,x,R(.2,2.4),z,R(-.05,.05),R(-.05,.05),R(-.05,.05),0xc8b8a0,.03,5,0,0);
@@ -1508,12 +1606,15 @@ function update(dt){
  // torch
  const tc=P.eq.torch;
  if(tc){tc.burn-=dt*(P.st.burn>0?4:1);if(tc.burn<=0){msg('Your '+tc.def.n+' burns out.','#ff9a6a');P.inv.splice(P.inv.indexOf(tc),1);P.eq.torch=null;torPivot.remove(torchMesh);torchMesh=null;HFLAMES.length=0;
-  const next=P.inv.filter(i=>i.def.t==='torch').sort((a,c)=>c.def.tier-a.def.tier)[0];if(next){equip(next,1);msg('You light your '+next.def.n+'.','#ffd08a')}else{setVis();msg('Darkness closes in. Find another light!','#ff6a6a')}}}
+  const next=P.inv.filter(i=>i.def.t==='torch').sort((a,c)=>c.def.tier-a.def.tier)[0];if(next){equip(next,1);msg('You light your '+next.def.n+'.','#ffd08a')}else{setVis();sniff=0;msg('Pitch black. Follow your nose, and listen.','#ff6a6a');supT=0;supply()}updGear()}}
  const lowB=tc&&tc.burn<20?.5+.5*Math.random():1;
- torchLight.intensity=vis.int*(.9+Math.sin(T*13)*.04+Math.sin(T*7.3)*.05)*lowB;
+ updVis(dt);
+ const fuel=tc?Math.min(1,.7+.3*Math.min(1,tc.burn/(tc.def.burn*.25))):1; // a dying light slowly draws the dark in
+ torchLight.distance=VC.dist*fuel;
+ torchLight.intensity=VC.int*(.9+Math.sin(T*13)*.04+Math.sin(T*7.3)*.05)*lowB;
  flicker(FLAMES,T);flicker(HFLAMES,T);
- if(HFLAMES.length&&Math.random()<dt*(6+tierNow*3)){HFLAMES[0].g.getWorldPosition(_f);emit(PA,_f.x,_f.y+.1,_f.z,R(-.15,.15),R(.4,.9),R(-.15,.15),tierNow===3?0x9ff0ff:tierNow===4?0xfff0b0:0xffa040,.035,.9,-.3,.5)}
- if(wepMesh&&P.eq.weapon.def.g&&tierNow>=2&&Math.random()<dt*10){wepMesh.localToWorld(_f.set(0,R(.3,.9),0));emit(PA,_f.x,_f.y,_f.z,R(-.1,.1),R(.1,.4),R(-.1,.1),P.eq.weapon.def.g,.03,.7,-.2,.5)}
+ if(HFLAMES.length&&Math.random()<dt*(3+tierNow*3)){HFLAMES[0].g.getWorldPosition(_f);emit(PA,_f.x,_f.y+.1,_f.z,R(-.15,.15),R(.4,.9),R(-.15,.15),tierNow===4?0x9ff0ff:tierNow===5?0xfff0b0:0xffa040,.035,.9,-.3,.5)}
+ if(wepMesh&&P.eq.weapon.def.g&&tierNow>=3&&Math.random()<dt*10){wepMesh.localToWorld(_f.set(0,R(.3,.9),0));emit(PA,_f.x,_f.y,_f.z,R(-.1,.1),R(.1,.4),R(-.1,.1),P.eq.weapon.def.g,.03,.7,-.2,.5)}
  // swing
  P.swing=Math.min(1,P.swing+dt/.28);const s=P.swing,sw=s<.25?-Math.sin(s/.25*Math.PI/2)*.35:Math.sin((s-.25)/.75*Math.PI)*(1-(s-.25)/.75*.3);
  const wb=Math.abs(Math.sin(P.bob))*.02,ib=Math.sin(T*1.6)*.006;
@@ -1521,10 +1622,10 @@ function update(dt){
  torPivot.position.set(-.42,-.44+Math.abs(Math.sin(P.bob+1))*.02-ib,-.72);torPivot.rotation.z=Math.sin(T*1.1)*.02;
  // world
  mons.slice().forEach(m=>updMon(m,dt));
- updProj(dt);updHaz(dt);updWorld(dt);updLights(dt);ambient(dt);ambSnd(dt);updPS(dt);updFloats(dt);
- {const th=FLOORS[floorN-1];scene.fog.far=vis.fog*(1-.55*smokeK);scene.fog.near=scene.fog.far*(.3-.2*smokeK);if(smokeK>0){_fogC.set(th.fog).lerp(_smC,smokeK*.8);scene.fog.color.copy(_fogC);scene.background.copy(_fogC);
+ updProj(dt);updHaz(dt);updWorld(dt);updTraps(dt);updFeats(dt);if(state!=='play')return;updLights(dt);ambient(dt);ambSnd(dt);updPS(dt);updFloats(dt);
+ {const th=FLOORS[floorN-1];scene.fog.far=VC.fog*fuel*(1-.55*smokeK);scene.fog.near=scene.fog.far*(.3-.2*smokeK);if(smokeK>0){_fogC.set(th.fog).lerp(_smC,smokeK*.8);scene.fog.color.copy(_fogC);scene.background.copy(_fogC);
   if(Math.random()<dt*20*smokeK)emit(PN,camera.position.x+R(-5,5),R(.3,3),camera.position.z+R(-5,5),R(-.2,.2),R(.05,.2),R(-.2,.2),pick([0x3a3432,0x4a4240]),R(.4,.8),4,-.02,.2)}}
- golds.forEach(g=>{g.mesh.rotation.y+=dt*.6;if(tierNow>=2&&Math.random()<dt*1.5)emit(PA,g.mesh.position.x+R(-.2,.2),R(.1,.35),g.mesh.position.z+R(-.2,.2),0,R(.1,.3),0,0xfff0b0,.05,.5,0,0)});
+ golds.forEach(g=>{if(g.t.k!=='pile')g.mesh.rotation.y+=dt*.6;if(tierNow>=3&&Math.random()<dt*1.5)emit(PA,g.mesh.position.x+R(-.2,.2),R(.1,.35),g.mesh.position.z+R(-.2,.2),0,R(.1,.3),0,0xfff0b0,.05,.5,0,0)});
  gitems.forEach(g=>{g.g.rotation.y+=dt*.8;g.g.position.y=.05+Math.sin(T*2+g.x)*.04;g.ring.scale.setScalar(.34+Math.sin(T*3+g.y)*.02)});
  if(map.rune){map.rune.rotation.z+=dt;if(Math.random()<dt*8){const p=map.rune.parent.position;emit(PA,p.x+R(-.6,.6),.05,p.z+R(-.6,.6),0,R(.4,.8),0,0x60c0ff,.06,1.5,-.1,0)}}
  const danger=Math.max(0,(b-130)/(FAINT-130)),ph=T-lastBeat;
@@ -1557,9 +1658,9 @@ const PROPS={
  anvil(g){mk(g,G.cyl,PM.wood,[0,.16,0],[.18,.32,.18]);mk(g,ext(shape([[-.3,.0],[-.12,-.02],[-.08,-.12],[.08,-.12],[.12,-.02],[.22,0],[.3,.06],[.14,.07],[-.3,.07],[-.3,0]]),.14,.012),PM.iron,[0,.44,0]);
   const h=weaponModel({m:'hammer',c:0x7a7a80});h.scale.setScalar(.5);h.rotation.set(0,0,Math.PI/2);h.position.set(.3,.04,.2);g.add(h)},
  puddle(g){mk(g,G.cyl,TM(0x3a6a8a,1,{emissive:0x0a1a2a}),[0,.008,0],[R(.3,.5),.005,R(.2,.35)])},
- brazier(g,col){col=col||(FLOORS[floorN-1].fire);for(let k=0;k<3;k++){const a=k*2.09;mk(g,taper([[Math.cos(a)*.1,.55,Math.sin(a)*.1],[Math.cos(a)*.22,.25,Math.sin(a)*.22],[Math.cos(a)*.2,0,Math.sin(a)*.2]],.02,.02,5),PM.iron)}
-  mk(g,lathe([[0,0],[.1,0],[.24,.1],[.27,.18],[.24,.17],[0,.12]],12),PM.iron,[0,.52,0]);for(let i=0;i<6;i++)mk(g,G.dod,PM.coal,[R(-.12,.12),.66,R(-.12,.12)],.06);
-  flame(g,[0,.66,0],.55,col);flame(g,[.06,.66,.04],.35,col);LSRC.push({g,y:.95,col})},
+ brazier(g,col,cold){col=col||(FLOORS[floorN-1].fire);for(let k=0;k<3;k++){const a=k*2.09;mk(g,taper([[Math.cos(a)*.1,.55,Math.sin(a)*.1],[Math.cos(a)*.22,.25,Math.sin(a)*.22],[Math.cos(a)*.2,0,Math.sin(a)*.2]],.02,.02,5),PM.iron)}
+  mk(g,lathe([[0,0],[.1,0],[.24,.1],[.27,.18],[.24,.17],[0,.12]],12),PM.iron,[0,.52,0]);for(let i=0;i<6;i++)mk(g,G.dod,cold?PM.dark:PM.coal,[R(-.12,.12),.66,R(-.12,.12)],.06);
+  if(cold)return;flame(g,[0,.66,0],.55,col);flame(g,[.06,.66,.04],.35,col);LSRC.push({g,y:.95,col})},
  stalagmite(g,mat){mat=mat||PM.stone;for(let i=0;i<RI(1,3);i++){const h=R(.4,1.1),r=h*R(.18,.26);mk(g,jitter(new THREE.ConeGeometry(r,h,7,3),.12,R(0,99)),mat,[R(-.25,.25),h/2,R(-.25,.25)])}},
  mushrooms(g){const c=floorN===3?0x50c8ff:0x60ff9a,cap=TM(c,0,{emissive:C3(c,.45)});for(let i=0;i<RI(3,6);i++){const h=R(.08,.26),r=R(.05,.13),x=R(-.25,.25),z=R(-.25,.25);
   mk(g,taper([[x,0,z],[x+R(-.03,.03),h,z]],r*.25,r*.2,6,2),PM.wax);mk(g,G.hemi,cap,[x,h-.01,z],[r,r*.6,r]);for(let k=0;k<3;k++)mk(g,G.sphL,PM.wax,[x+R(-r,r)*.6,h+r*.4,z+R(-r,r)*.6],r*.12)}glowS(g,[0,.2,0],c,1,true,.55)},
@@ -1583,12 +1684,300 @@ function skull(g,p,s=1,ry=0){const k=new THREE.Group();k.position.set(p[0],p[1],
 function sconce(g){mk(g,G.box,PM.iron,[0,0,.02],[.12,.22,.03]);mk(g,taper([[0,-.05,.03],[0,-.02,.18],[0,.08,.25]],.018,.015,5),PM.iron);mk(g,lathe([[0,0],[.04,0],[.07,.06],[0,.05]],10),PM.iron,[0,.08,.25]);
  mk(g,taper([[0,.1,.25],[0,.3,.25]],.025,.03,6,2),PM.wood);flame(g,[0,.31,.25],.36,0xff9a3a);LSRC.push({g,y:.45,z:.3,col:0xff9a48})}
 function banner(g,tex){mk(g,G.cyl,PM.wood,[0,1.95,.05],[.025,.7,.025],[0,0,Math.PI/2]);const c=new THREE.Mesh(new THREE.PlaneGeometry(.6,1.2),TM(0xffffff,0,{map:tex,alphaTest:.5,side:THREE.DoubleSide}));c.position.set(0,1.35,.06);c.userData.keep=1;g.add(c)}
-function column(g,f){if(f===1){mk(g,G.box,PM.wood,[0,WH/2,0],[.24,WH,.24]);mk(g,G.box,PM.woodD,[0,WH-.15,0],[.32,.12,.32]);return}
+function column(g,f){
  mk(g,lathe([[0,0],[.26,0],[.26,.12],[.19,.18],[.17,WH-.22],[.21,WH-.16],[.27,WH-.08],[.27,WH],[0,WH]],12),PM.stoneS);if(f===4)for(let i=0;i<3;i++)mk(g,G.oct,PM.ice,[R(-.2,.2),R(.1,.6),R(-.2,.2)],[.05,R(.12,.25),.05])}
 function arch(g,f){/* built across +x axis, walls at x=±1 */
  if(f===1){for(const s of[-1,1])mk(g,G.box,PM.wood,[s*.9,WH/2,0],[.16,WH,.2]);mk(g,G.box,PM.wood,[0,WH-.1,0],[2,.18,.22]);for(const s of[-1,1])mk(g,G.box,PM.woodD,[s*.7,WH-.32,0],[.08,.5,.1],[0,0,-s*.8]);return}
  for(const s of[-1,1]){mk(g,G.box,PM.stoneS,[s*.9,WH/2,0],[.22,WH,.32]);mk(g,G.box,PM.stoneS,[s*.88,.08,0],[.3,.16,.38]);mk(g,G.box,PM.stoneS,[s*.78,WH-.35,0],[.28,.16,.34],[0,0,-s*.5])}
  mk(g,G.box,PM.stoneS,[0,WH-.12,0],[2,.24,.34]);mk(g,G.box,PM.stoneS,[0,WH-.3,0],[.22,.22,.38]);if(f===5){mk(g,G.box,glow(0xff6a20),[0,WH-.3,.2],[.1,.1,.01]);glowS(g,[0,WH-.3,.22],0xff6a20,.4)}}
+
+/* ---------- planning a floor: sealed rooms and their puzzles, traps, chests, oddities ---------- */
+const PUZ=[['button','statue'],['brazier','statue','riddle'],['runes','button','riddle'],['brazier','runes','statue'],['riddle','statue','runes']];
+const TRAPSET=[['plate','timed','dart','crack'],['plate','timed','blade','dart','boulder','crack'],['plate','timed','flame','blade','dart','boulder','crack'],['plate','plate','timed','flame','blade','dart','boulder','crack'],['plate','plate','timed','flame','flame','blade','dart','boulder']];
+const GLYPHN=['Moon','Sun','Eye','Flame','Wave','Star'];
+const K2=(x,y)=>x+y*MW;
+function planFloor(m,n){
+ const g=m.g,rooms=m.rooms,used=m.used=new Set([K2(m.start.x,m.start.y)]);
+ m.solid=new Uint8Array(MW*MH);m.feats=[];m.traps=[];m.chests=[];m.plates=[];m.eyes=[];m.grate=false;
+ if(m.stairs)used.add(K2(m.stairs.x,m.stairs.y));
+ const h=m.hall,inH=(x,y)=>!!h&&x>=h.x-1&&x<=h.x+h.w&&y>=h.y-1&&y<=h.y+h.h;
+ const D0=bfs(m,m.start.x,m.start.y,true);
+ const roomOf=(x,y)=>rooms.findIndex(r=>!r.hall&&x>=r.x&&x<r.x+r.w&&y>=r.y&&y<r.y+r.h);
+ const at=(x,y)=>g[y]&&g[y][x]!=null?g[y][x]:1;
+ const nearDoor=(x,y)=>DIRS.some(([dx,dy])=>[2,3,4,5].includes(at(x+dx,y+dy)));
+ for(const s of m.seals)used.add(K2(s.fx,s.fy));
+ if(m.vault)used.add(K2(m.vault.fx,m.vault.fy));
+ for(const q of m.secrets)used.add(K2(q.fx,q.fy));
+ const each=f=>{for(let y=1;y<MH-1;y++)for(let x=1;x<MW-1;x++)if(g[y][x]===0&&D0[K2(x,y)]<999&&!used.has(K2(x,y))&&!inH(x,y))f(x,y)};
+ // a bare wall face in a room; deep ones can be hollowed into a niche for a statue, face, brazier…
+ const faces=deep=>{const l=[];each((x,y)=>{if(roomOf(x,y)<0||nearDoor(x,y))return;DIRS.forEach(([dx,dy],d)=>{const wx=x+dx,wy=y+dy;if(at(wx,wy)!==1)return;
+  if(deep){if(wx<1||wy<1||wx>MW-2||wy>MH-2)return;for(const[ex,ey]of DIRS)if(!(ex===-dx&&ey===-dy)&&at(wx+ex,wy+ey)!==1)return}
+  l.push({x,y,d,wx,wy})})});return l};
+ const choose=(deep,ref,bands,ok)=>{const l=faces(deep).filter(f=>!ok||ok(f));for(const[a,b]of bands){const c=l.filter(f=>{const v=ref[K2(f.x,f.y)];return v>=a&&v<=b});if(c.length){const f=pick(c);used.add(K2(f.x,f.y));if(deep)g[f.wy][f.wx]=6;return f}}return null};
+ const NEAR=[[1,7],[1,12],[1,20],[1,998]],MID=[[4,12],[2,20],[1,998]];
+ const add=(k,f,o)=>{const ft=Object.assign({k,on:0},f,o);m.feats.push(ft);return ft};
+ const PZ={
+  button(s,rf){const f=choose(false,rf,[[2,9],[1,16],[1,998]]);return f&&add('button',f,{s})},
+  statue(s,rf){const f=choose(true,rf,NEAR);if(!f)return null;m.eyes.push({guard:n>=3&&Math.random()<.65});return add('statue',f,{s})},
+  riddle(s,rf){const f=choose(true,rf,NEAR);return f&&add('riddle',f,{s,q:RI(0,RIDDLES.length-1)})},
+  brazier(s){const l=[],rs=new Set();for(let i=0;i<3;i++){const f=choose(true,D0,[[3,998]],f=>!rs.has(roomOf(f.x,f.y)))||choose(true,D0,[[3,998]]);if(f){rs.add(roomOf(f.x,f.y));l.push(add('brazier',f,{s}))}}s.need=l.length;s.lit=0;return l.length},
+  runes(s,rf){const N=n>=4?4:3;
+   const cand=rooms.map((r,i)=>({r,i})).filter(({r})=>!r.hall&&r.w*r.h>=12&&rf[K2(r.cx,r.cy)]<999&&!(m.stairs&&m.stairs.x>=r.x&&m.stairs.x<r.x+r.w&&m.stairs.y>=r.y&&m.stairs.y<r.y+r.h)).sort((a,b)=>rf[K2(a.r.cx,a.r.cy)]-rf[K2(b.r.cx,b.r.cy)]);
+   for(const{r}of cand){for(let t=0;t<40;t++){const c=[];for(let k=0;k<60&&c.length<N;k++){const x=RI(r.x,r.x+r.w-1),y=RI(r.y,r.y+r.h-1);if(g[y][x]||used.has(K2(x,y))||nearDoor(x,y)||c.some(q=>Math.abs(q.x-x)+Math.abs(q.y-y)<2))continue;c.push({x,y})}
+     if(c.length<N)continue;c.forEach(q=>used.add(K2(q.x,q.y)));const f=choose(false,rf,NEAR);if(!f){c.forEach(q=>used.delete(K2(q.x,q.y)));return null}
+     const gl=[0,1,2,3,4,5].sort(()=>Math.random()-.5).slice(0,N);s.seq=gl.slice().sort(()=>Math.random()-.5);s.at=0;c.forEach((q,i)=>m.plates.push({x:q.x,y:q.y,gl:gl[i],s,lit:0}));return add('mural',f,{s})}}
+   return null}};
+ m.seals.forEach((s,i)=>{const rf=bfs(m,s.fx,s.fy,true),want=PUZ[n-1][i%PUZ[n-1].length];
+  for(const k of[want,'button','riddle','statue']){s.kind=k;if(PZ[k](s,rf))return}
+  s.kind=null;g[s.y][s.x]=0});
+ m.seals=m.seals.filter(s=>s.kind);
+ // the way down is barred on the middle floors: find the lever
+ if(n>=2&&n<=4&&m.stairs){const f=choose(false,bfs(m,m.stairs.x,m.stairs.y,true),[[14,998],[8,998],[1,998]]);if(f){add('lever',f);m.grate=true}}
+ for(const k of[['note','fountain'],['note','altar'],['note','fountain'],['note','altar','fountain'],['note','altar','fountain']][n-1]){const f=choose(k!=='note',D0,k==='note'?[[3,14],[1,998]]:[[6,998]]);if(f)add(k,f,{t:RI(0,NOTES[n-1].length-1)})}
+ // chests: solid, against a wall, never cutting anything off
+ const count=()=>{const d=bfs(m,m.start.x,m.start.y,true);let c=0;for(const v of d)if(v<999)c++;return c};
+ const addChest=(x,y,d,o)=>{m.solid[K2(x,y)]=1;used.add(K2(x,y));m.chests.push(Object.assign({x,y,d,tier:0,open:false,ang:0,wob:R(3,8)},o))};
+ const opp=d=>(d+2)%4;
+ for(const s of m.seals){const gd=DIRS.findIndex(v=>v[0]===s.dx&&v[1]===s.dy);addChest(s.room?s.cx-s.dx:s.cx,s.room?s.cy-s.dy:s.cy,gd,{tier:s.room?2:1})}
+ if(m.vault)addChest(m.vault.cx-m.vault.dx,m.vault.cy-m.vault.dy,DIRS.findIndex(v=>v[0]===m.vault.dx&&v[1]===m.vault.dy),{tier:2});
+ {const l=[];each((x,y)=>{if(roomOf(x,y)<0||nearDoor(x,y)||D0[K2(x,y)]<3)return;DIRS.forEach(([dx,dy],d)=>{if(at(x+dx,y+dy)===1&&at(x-dx,y-dy)===0)l.push({x,y,d:opp(d)})})});l.sort(()=>Math.random()-.5);
+  let base=count(),k=0;const want=[3,4,4,5,4][n-1],mim=n>=2?(n>=4?2:1):0,free=[];
+  for(const c of l){if(k>=want)break;if(used.has(K2(c.x,c.y))||m.chests.some(q=>Math.abs(q.x-c.x)+Math.abs(q.y-c.y)<6))continue;m.solid[K2(c.x,c.y)]=1;const now=count();if(now!==base-1){m.solid[K2(c.x,c.y)]=0;continue}
+   base=now;addChest(c.x,c.y,c.d,{tier:Math.random()<.25?1:0,trap:n>=2&&Math.random()<.22});free.push(m.chests[m.chests.length-1]);k++}
+  for(let i=0;i<mim&&free.length>2;i++)if(Math.random()<.75){const c=free.splice(RI(0,free.length-1),1)[0];c.mimic=true;c.trap=false}
+  if(free.length)pick(free).light=Math.random()<.6}
+ if(h){const l=[[h.x+2,h.y,2],[h.x+h.w-3,h.y,2],[h.x,h.cy-2,1],[h.x+h.w-1,h.cy-2,3]];for(const[x,y,d]of l)if(at(x,y)===0&&!nearDoor(x,y)&&at(x-DIRS[d][0],y-DIRS[d][1])===1)addChest(x,y,d,{tier:2})}
+ // traps: timed ones guard corridors and can be read; pressure plates lurk in rooms and can be walked around
+ const D1=bfs(m,m.start.x,m.start.y,true),tr=[];
+ const far=(x,y,d)=>tr.every(t=>Math.abs(t.x-x)+Math.abs(t.y-y)>=d);
+ const run=(x,y,d)=>{let k=0;const[dx,dy]=DIRS[d];while(at(x+dx*(k+1),y+dy*(k+1))===0&&!m.solid[K2(x+dx*(k+1),y+dy*(k+1))]&&k<9)k++;return k};
+ for(const k of TRAPSET[n-1]){const l=[];each((x,y)=>{if(D1[K2(x,y)]<4||D1[K2(x,y)]>=999||nearDoor(x,y))return;const ro=roomOf(x,y)>=0;
+   const w=DIRS.map(([dx,dy])=>at(x+dx,y+dy)===1),ns=w[1]&&w[3]&&!w[0]&&!w[2],ew=w[0]&&w[2]&&!w[1]&&!w[3];
+   if(k==='plate'){if(ro)l.push({x,y})}
+   else if(k==='crack'){if(ro&&w.every(q=>!q))l.push({x,y});else if(ro)l.push({x,y,lo:1})}
+   else if(k==='dart'){if(!ro)return;DIRS.forEach(([dx,dy],d)=>{const r=run(x,y,d),ex=x+dx*(r+1),ey=y+dy*(r+1);if(r>=1&&r<=5&&at(ex,ey)===1)l.push({x,y,d,ex:x+dx*r,ey:y+dy*r})})}
+   else if(k==='boulder'){if(ro||!(ns||ew))return;for(const d of ns?[0,2]:[1,3]){const r=run(x,y,d);if(r>=4)l.push({x,y,ns,d,r:Math.min(r,6)})}}
+   else if(!ro&&(ns||ew))l.push({x,y,ns,d:ns?pick([1,3]):pick([0,2])})});
+  const c=l.filter(t=>!t.lo&&far(t.x,t.y,5)),c2=l.filter(t=>far(t.x,t.y,3)),t=c.length?pick(c):c2.length?pick(c2):null;if(!t)continue;
+  used.add(K2(t.x,t.y));if(k==='dart')used.add(K2(t.ex,t.ey));tr.push(Object.assign(t,{k,s:0,t:0,ph:R(0,3),hit:0}))}
+ m.traps=tr}
+
+/* ---------- words found in the dark ---------- */
+const RIDDLES=[
+ ['I eat wood and breathe smoke, yet a single drink will kill me.','Fire',['A troll','A chimney']],
+ ['The more you take from me, the larger I become.','A hole',['A debt','A hungry dog']],
+ ['I walk behind you by torchlight and leave you in the dark.','Your shadow',['A wraith','Your courage']],
+ ['I have teeth but never bite, and I go where battering rams cannot.','A key',['A comb','An old ghoul']],
+ ['I never speak first, but I always have the last word.','An echo',['A wizard','The dead']],
+ ['I drum for you all your life, and you only notice when I race.','Your heart',['The rain','A goblin band']],
+ ['I hold rivers without water and mountains without stone.','A map',['A dream','A painted jar']],
+ ['I grow shorter every hour I work, and I weep as I stand.','A candle',['A dwarf','A stalactite']],
+ ['I am full of holes, yet strong enough to stop a sword.','Chain mail',['A cobweb','Cheese']],
+ ['The living hide me. The dead wear me proudly.','Bones',['Gold','A shroud']],
+ ['I guard what I can never spend and sleep while kings grow old.','A dragon',['A miser','A locked chest']],
+ ['Rich men need me, poor men have me, and if you eat me you die.','Nothing',['Poison','Bread']],
+ ['Break me without touching me. Say my name and I am gone.','Silence',['Glass','A promise']],
+ ['I have a neck but no head, and I lend courage by the mouthful.','A bottle',['A headless knight','A river']],
+ ['I climb down five floors but never take a step.','A staircase',['A spider','Rainwater']]];
+const NOTES=[
+ ['CLICK means MOVE.\n\n— Odo, who did not','I have mapped every inch of these cellars and found nothing of worth. Except the loose brick. There is always a loose brick.','Day 1: Brave.\nDay 2: Fewer rats than feared.\nDay 3: Feared too few rats.','Cracked floor by the east wall. Step once and it groans. Step twice and you are on the second floor, whether you wished it or not.'],
+ ['Not every chest is a chest. Watch the lid. Chests do not breathe.','To whoever finds this: the ladder is barred, the lever is far, and the skeletons were friends of mine. Be gentle with the tall one.','They light the cold braziers for the dead. Bring your own flame. The dead have none to lend.','We tied a rope to Big Hamm and lowered him onto the spikes to count them. Nine. There are nine.'],
+ ['The stone face lies about nothing and burns the foolish. I answered "cheese". I regret "cheese".','If the ground rumbles, do not turn to look. You know what it is. It is round.','Runes on the floor, runes on the wall. Read the wall first. Left to right, you fool, LEFT TO RIGHT.','Something took the guardian\'s eye and wears it like a jewel. You can see it glitter in the dark.'],
+ ['The altar takes gold and gives what it pleases. It has never once given change.','Lure them. A golem does not look where it steps, and the blades do not care whose neck it is.','My torch is nearly gone. The dark comes in from the edges, slowly, politely, like a guest.','Cold hands. Cold feet. Warm axe. Good axe.'],
+ ['It sleeps with one eye open. Vorthrax, I mean. Although the statues too, come to think of it.','When it drops from the air it lies stunned. That is the moment. That is the ONLY moment.','I came for the gold. There is so much gold. I have been sitting on it for three days. It is very comfortable. I understand the dragon now.','Dragonbane is on this floor. I left it because it was heavy. I am, in hindsight, an idiot.']];
+
+/* a small question box; the game waits while it is open */
+let askCb=null;
+function ask(title,text,opts,cb){const b=$('askb');$('askt').textContent=title;$('askp').textContent=text;b.innerHTML='';opts.forEach((o,i)=>{const e=document.createElement('button');e.className='ghost';e.textContent=(opts.length>1?(i+1)+'. ':'')+o;e.addEventListener('click',()=>{if(ovOK())answer(i)});b.appendChild(e)});
+ askCb=cb;$('ask').hidden=false;paused=true;ovT=performance.now()}
+function answer(i){if($('ask').hidden)return;$('ask').hidden=true;paused=false;useT=performance.now();const c=askCb;askCb=null;c&&c(i)}
+
+/* what you have learned about this floor, listed beside the map */
+let CLUES=[];
+function clue(id,t){const c=CLUES.find(q=>q.id===id);if(c){c.t=t}else CLUES.push({id,t,done:false})}
+const solved=id=>{const c=CLUES.find(q=>q.id===id);if(c)c.done=true};
+function drawClues(){const e=$('clues');e.innerHTML='';if(!CLUES.length){const p=document.createElement('p');p.textContent='Nothing noted yet. Things you inspect are written here.';e.appendChild(p);return}
+ for(const c of CLUES){const p=document.createElement('p');p.textContent=(c.done?'✓ ':'• ')+c.t;if(c.done)p.style.opacity=.5;e.appendChild(p)}}
+const TIPS=new Set();const tip=(k,t)=>{if(!TIPS.has(k)){TIPS.add(k);msg(t,'#c8d8ff')}};
+
+/* ---------- puzzle, chest and trap models ---------- */
+const GLY=[0,1,2,3,4,5].map(i=>canvasTex(128,(x,S)=>{x.clearRect(0,0,S,S);x.strokeStyle=x.fillStyle='#fff';x.lineWidth=9;x.lineCap=x.lineJoin='round';x.translate(64,64);x.beginPath();
+ if(i===0){x.arc(0,0,40,.7,5.6);x.quadraticCurveTo(-8,0,31,26);x.stroke()}
+ else if(i===1){x.arc(0,0,20,0,7);x.stroke();for(let k=0;k<8;k++){const a=k*Math.PI/4;x.beginPath();x.moveTo(Math.cos(a)*32,Math.sin(a)*32);x.lineTo(Math.cos(a)*48,Math.sin(a)*48);x.stroke()}}
+ else if(i===2){x.moveTo(-48,0);x.quadraticCurveTo(0,-46,48,0);x.quadraticCurveTo(0,46,-48,0);x.stroke();x.beginPath();x.arc(0,0,12,0,7);x.fill()}
+ else if(i===3){x.moveTo(0,-50);x.bezierCurveTo(12,-20,40,-4,30,24);x.bezierCurveTo(22,50,-22,50,-30,24);x.bezierCurveTo(-34,8,-16,2,-14,-14);x.quadraticCurveTo(-4,-20,0,-50);x.stroke()}
+ else if(i===4){for(const y of[-22,4,30]){x.beginPath();x.moveTo(-46,y);x.bezierCurveTo(-26,y-26,-20,y+20,0,y);x.bezierCurveTo(20,y-20,26,y+26,46,y);x.stroke()}}
+ else{for(let k=0;k<=5;k++){const a=-Math.PI/2+k*Math.PI*4/5;k?x.lineTo(Math.cos(a)*46,Math.sin(a)*46):x.moveTo(Math.cos(a)*46,Math.sin(a)*46)}x.stroke()}}));
+const glyM=(i,c,op=1)=>new THREE.MeshBasicMaterial({map:GLY[i],color:c,transparent:true,depthWrite:false,opacity:op,side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:-2});
+const CRKM=new THREE.MeshBasicMaterial({map:canvasTex(256,(x,S)=>{x.clearRect(0,0,S,S);x.strokeStyle='rgba(8,4,2,.95)';x.lineCap='round';x.translate(S/2,S/2);for(let k=0;k<9;k++){let a=k*.7+R(-.2,.2),r=6,px=0,py=0;x.lineWidth=7;x.beginPath();x.moveTo(0,0);for(let j=0;j<5;j++){r+=R(16,26);a+=R(-.3,.3);px=Math.cos(a)*r;py=Math.sin(a)*r;x.lineTo(px,py)}x.stroke();x.lineWidth=3;x.beginPath();x.moveTo(px*.6,py*.6);x.lineTo(px*.6+R(-34,34),py*.6+R(-34,34));x.stroke()}}),transparent:true,depthWrite:false,polygonOffset:true,polygonOffsetFactor:-2});
+const flat=(p,geo,mat,pos,sc,rot)=>{const e=mk(p,geo,mat,pos,sc,rot);e.userData.keep=1;return e};
+const faceY=d=>Math.atan2(-DIRS[d][0],-DIRS[d][1]); // turn a thing on the wall in direction d to face the room
+const FEAT={
+ button(g,f){const c=new THREE.Color(FLOORS[floorN-1].wall).multiplyScalar(.62);f.mv=new THREE.Group();f.mv.position.set(R(-.45,.45),1.3,-.01);g.add(f.mv);mk(f.mv,G.box,TM(c),[0,0,0],[.4,.2,.12]);mk(f.mv,G.box,TM(C3(c,.6)),[0,-.03,.062],[.2,.014,.01]);bake(f.mv)},
+ lever(g,f){mk(g,G.box,PM.iron,[0,1.15,.03],[.3,.62,.06]);mk(g,G.box,PM.dark,[0,1.15,.065],[.07,.46,.02]);for(const y of[.9,1.4])for(const x of[-.1,.1])mk(g,G.sphL,PM.gold,[x,y,.07],.022);
+  f.mv=new THREE.Group();f.mv.position.set(0,1.15,.05);f.mv.rotation.x=-.75;g.add(f.mv);mk(f.mv,taper([[0,0,0],[0,0,.42]],.026,.02,7,2),PM.iron);mk(f.mv,G.sph,TM(0xd03028,1),[0,0,.45],.065);bake(g,[f.mv])},
+ mural(g,f){const N=f.s.seq.length;mk(g,G.box,PM.stoneS,[0,1.35,.03],[1.7,.62,.08]);mk(g,G.box,PM.dark,[0,1.35,.066],[1.58,.5,.012]);bake(g);f.gl=f.s.seq.map((q,i)=>flat(g,G.plane,glyM(q,0xffc060),[(i-(N-1)/2)*.38,1.35,.09],.34));},
+ note(g,f){mk(g,G.box,PM.stoneS,[0,1.3,.03],[.95,.8,.07]);for(let i=0;i<6;i++){let x=-.38;while(x<.32){const w=R(.05,.16);mk(g,G.box,PM.dark,[x+w/2,1.58-i*.11,.068],[w,.022,.006]);x+=w+.035}}bake(g)},
+ statue(g,f){const st=PM.stoneS,dk=TM(C3(FLOORS[floorN-1].stone,.62)),b=new THREE.Group();b.position.z=-.62;g.add(b);
+  mk(b,G.box,st,[0,.12,0],[1.2,.24,.85]);mk(b,G.box,dk,[0,.27,0],[1.02,.07,.7]);
+  mk(b,lathe([[0,0],[.4,0],[.36,.3],[.27,.62],[.31,.92],[.24,1.05],[0,1.08]],14),st,[0,.3,0],[1,1,.75]);
+  for(const s of[-1,1]){mk(b,G.sph,st,[s*.33,1.27,0],[.16,.14,.15]);mk(b,taper([[s*.36,1.25,0],[s*.4,.98,.12],[s*.09,.98,.33]],.095,.07,8),st);mk(b,G.sph,st,[s*.06,.98,.34],[.075,.09,.07]);
+   mk(b,taper([[s*.18,1.78,-.02],[s*.34,1.92,-.04],[s*.38,2.12,.02]],.065,.012,7),dk);mk(b,G.box,dk,[s*.1,1.73,.2],[.15,.045,.08],[0,0,s*.28])}
+  mk(b,G.box,dk,[0,.72,.37],[.09,.86,.035]);mk(b,G.box,dk,[0,1.12,.37],[.34,.06,.05]);mk(b,G.sph,dk,[0,1.23,.37],.045);
+  mk(b,G.sph,st,[0,1.6,0],[.235,.27,.22]);mk(b,G.box,st,[0,1.58,.21],[.05,.15,.07]);mk(b,taper([[-.1,1.46,.17],[0,1.485,.21],[.1,1.46,.17]],.016,.016,5),dk);mk(b,lathe([[0,0],[.1,.12],[.13,.2],[0,.22]],8),st,[0,1.2,.13],[1.15,1.1,.7]);
+  for(const s of[-1,1])mk(b,G.sph,glow(0x0a0605),[s*.1,1.655,.165],[.062,.055,.05]);bake(g);
+  const eye=(s)=>{const e=new THREE.Group();e.position.set(s*.1,1.655,.2);b.add(e);mk(e,G.oct,glow(0xff3040),[0,0,0],[.052,.048,.035]);glowS(e,[0,0,.03],0xff2a30,.42,true,.85);return e};eye(-1);f.eye=eye(1);f.eye.visible=false},
+ riddle(g,f){const st=PM.stoneS,dk=TM(C3(FLOORS[floorN-1].stone,.6)),b=new THREE.Group();b.position.z=-.55;g.add(b);
+  mk(b,jitter(new THREE.SphereGeometry(1,18,12),.03,7),st,[0,1.24,-.15],[.82,1,.42]);
+  for(const s of[-1,1]){mk(b,taper([[s*.08,1.52,.27],[s*.3,1.66,.25],[s*.56,1.56,.1]],.085,.05,8),dk);mk(b,G.sph,glow(0x080506),[s*.29,1.42,.2],[.14,.09,.07]);mk(b,G.sph,st,[s*.4,1.1,.17],[.17,.15,.13]);mk(b,taper([[s*.74,1.4,-.1],[s*.95,1.62,-.12],[s*.88,1.9,-.1]],.09,.012,7),dk)}
+  mk(b,taper([[0,1.5,.27],[0,1.3,.34],[0,1.14,.4]],.075,.13,8),st);for(const s of[-1,1])mk(b,G.sph,st,[s*.1,1.13,.35],.07);
+  mk(b,G.sph,glow(0x120302),[0,.8,.17],[.34,.15,.12]);mk(b,taper([[-.36,.86,.17],[0,.95,.3],[.36,.86,.17]],.05,.05,7),dk);for(let k=0;k<5;k++)mk(b,G.box,PM.bone,[(k-2)*.11,.86,.27-Math.abs(k-2)*.03],[.075,.09,.04]);
+  f.mv=new THREE.Group();f.mv.position.set(0,.82,0);b.add(f.mv);mk(f.mv,taper([[-.36,-.02,.15],[0,-.1,.3],[.36,-.02,.15]],.075,.075,8),st);mk(f.mv,G.sph,st,[0,-.2,.12],[.34,.17,.2]);for(let k=0;k<4;k++)mk(f.mv,G.box,PM.bone,[(k-1.5)*.12,-.02,.27],[.08,.08,.04]);
+  bake(g,[f.mv]);f.ey=[-1,1].map(s=>{const e=new THREE.Group();e.position.set(s*.29,1.42,.25);b.add(e);mk(e,G.sphL,glow(0x70e0ff),[0,0,0],.035);glowS(e,[0,0,.02],0x50c8ff,.4,true,.8);return e})},
+ brazier(g,f){const b=new THREE.Group();b.position.z=-.3;g.add(b);PROPS.brazier(b,0,true);f.fp=b;bake(g,[b]);bake(b)},
+ fountain(g,f){const st=PM.stoneS,b=new THREE.Group();b.position.z=-.5;g.add(b);mk(b,lathe([[0,0],[.34,0],[.3,.08],[.17,.16],[.15,.42],[.3,.56],[.6,.66],[.62,.78],[.54,.78],[.5,.7],[0,.66]],18),st);
+  mk(b,G.box,st,[0,1.3,-.36],[.9,1.1,.14]);mk(b,G.hemi,st,[0,1.84,-.36],[.45,.32,.07]);mk(b,G.sph,st,[0,1.38,-.24],[.2,.21,.14]);for(const s of[-1,1]){mk(b,G.sph,PM.dark,[s*.08,1.44,-.11],.026);mk(b,G.sph,st,[s*.18,1.55,-.24],.06)}mk(b,G.sph,st,[0,1.33,-.12],[.09,.07,.07]);bake(g);
+  f.wa=flat(b,G.cyl,new THREE.MeshBasicMaterial({color:0x58c4ea,transparent:true,opacity:.8}),[0,.735,0],[.53,.01,.53]);f.st=flat(b,taper([[0,1.3,-.05],[0,1.2,.08],[0,.74,.12]],.03,.045,7),new THREE.MeshBasicMaterial({color:0xa8ecff,transparent:true,opacity:.7}));f.gl=glowS(b,[0,.85,.05],0x60d0ff,1.3,true,.45)},
+ altar(g,f){const st=PM.stoneS,b=new THREE.Group();b.position.z=-.45;g.add(b);mk(b,G.box,st,[0,.1,0],[1.3,.2,.8]);mk(b,G.box,st,[0,.45,-.03],[.95,.55,.5]);mk(b,G.box,st,[0,.79,0],[1.2,.13,.7]);mk(b,G.box,PM.cloth,[0,.862,0],[.5,.02,.72]);mk(b,ext(shape([[-.25,0],[.25,0],[.25,-.3],[0,-.44],[-.25,-.3],[-.25,0]]),.01,.004),PM.cloth,[0,.86,.36]);
+  mk(b,lathe([[0,0],[.08,0],[.06,.03],[.17,.1],[.18,.13],[0,.1]],12),PM.gold,[0,.87,.1]);for(let i=0;i<5;i++)mk(b,G.cylL,PM.gold,[R(-.1,.1),.99,.1+R(-.08,.08)],[.035,.01,.035],[R(-.4,.4),0,R(-.4,.4)]);bake(g);
+  PROPS.candles(b,[-.48,.86,0],2);PROPS.candles(b,[.48,.86,0],2);f.cr=new THREE.Group();f.cr.position.set(0,1.5,-.1);b.add(f.cr);mk(f.cr,G.oct,TM(0xb060ff,1,{emissive:0x5a1a90}),[0,0,0],[.12,.24,.12]);bake(f.cr);f.gl=glowS(b,[0,1.5,-.05],0xa050ff,1.2,true,.6)}
+};
+function buildGate(s){const g=new THREE.Group();g.position.set(s.x*TS,0,s.y*TS);g.rotation.y=s.ns?0:Math.PI/2;world.add(g);const st=PM.stoneS;
+ for(const x of[-1,1])mk(g,G.box,st,[x*.94,WH/2,0],[.2,WH,.5]);mk(g,G.box,st,[0,WH-.13,0],[2,.28,.54]);
+ const mv=s.mv=new THREE.Group();g.add(mv);
+ if(s.kind==='button'){for(let i=0;i<7;i++){mk(mv,G.cylL,PM.iron,[(i-3)*.26,1.2,0],[.034,2.3,.034]);mk(mv,G.coneL,PM.iron,[(i-3)*.26,.05,0],[.05,.14,.05],[Math.PI,0,0])}for(const y of[.45,1.05,1.65,2.2])mk(mv,G.box,PM.iron,[0,y,0],[1.7,.06,.05]);bake(g,[mv])}
+ else{mk(mv,G.box,TM(C3(FLOORS[floorN-1].stone,.86)),[0,1.2,0],[1.72,2.4,.3]);for(const z of[-1,1]){mk(mv,G.box,TM(C3(FLOORS[floorN-1].stone,.55)),[0,1.3,z*.15],[.9,.9,.03]);for(const y of[.25,2.2])mk(mv,G.box,PM.iron,[0,y,z*.16],[1.72,.12,.03])}
+  bake(g,[mv]);const i={statue:2,brazier:3,runes:5,riddle:0}[s.kind],c={statue:0xff5a50,brazier:0xffa040,runes:0xffd060,riddle:0x70d8ff}[s.kind];for(const z of[-1,1])flat(mv,G.plane,glyM(i,c,.9),[0,1.3,z*.175],.74)}
+ setOut(g)}
+const CHC=[[0x8a5a32,0x5a5a64],[0x4a5568,0x9aa2ae],[0x7a2430,0xf2c440]];
+function buildChest(c){const g=new THREE.Group();c.g=g;const[dx,dz]=DIRS[c.d];g.position.set(c.x*TS-dx*.35,0,c.y*TS-dz*.35);g.rotation.y=Math.atan2(dx,dz)+R(-.08,.08);world.add(g);
+ const wd=TM(CHC[c.tier][0]),mt=TM(CHC[c.tier][1],1),half=a=>new THREE.CylinderGeometry(a,a,1,14,1,false,0,Math.PI),k=c.tier===2?1.18:1;g.scale.setScalar(1.35*k);
+ mk(g,G.box,wd,[0,.03,0],[.78,.06,.5]);for(const z of[-1,1])mk(g,G.box,wd,[0,.2,z*.235],[.78,.36,.03]);for(const x of[-1,1])mk(g,G.box,wd,[x*.375,.2,0],[.03,.36,.5]);
+ for(const x of[-.27,.27]){mk(g,G.box,mt,[x,.2,0],[.07,.4,.52])}mk(g,G.box,mt,[0,.035,0],[.81,.07,.53]);mk(g,G.box,TM(0x1a0e08),[0,.3,0],[.7,.02,.44]);
+ const li=c.li=new THREE.Group();li.position.set(0,.385,-.25);g.add(li);mk(li,half(.255),wd,[0,0,.25],[1,.78,1],[0,0,Math.PI/2]);
+ for(const x of[-.27,.27])mk(li,half(.268),mt,[x,0,.25],[1,.07,1],[0,0,Math.PI/2]);mk(li,G.box,mt,[0,.02,.25],[.8,.05,.53]);mk(li,G.box,PM.gold,[0,0,.52],[.13,.17,.04]);mk(li,G.box,glow(0x0a0604),[0,-.02,.545],[.025,.06,.01]);
+ const tr=c.tr=new THREE.Group();g.add(tr);mk(tr,G.sph,PM.gold,[0,.3,0],[.33,.13,.2]);for(let i=0;i<9;i++)mk(tr,G.cylL,PM.gold,[R(-.28,.28),R(.37,.42),R(-.15,.15)],[.045,.012,.045],[R(-.7,.7),0,R(-.7,.7)]);for(let i=0;i<3;i++)mk(tr,G.oct,PM.gem[i],[R(-.22,.22),.43,R(-.1,.1)],.045);
+ bake(g,[li,tr]);c.gl=glowS(g,[0,.5,.05],0xffc850,1.1,true,.8);c.gl.visible=tr.visible=false;blobShadow(g,1.1);setOut(g)}
+function buildTrap(t){const g=t.g=new THREE.Group(),th=FLOORS[floorN-1];g.position.set(t.x*TS,0,t.y*TS);world.add(g);
+ const slab=TM(C3(th.floor,.8)),rim=(s)=>{for(const[x,z,w,d]of[[0,s,2*s,.03],[0,-s,2*s,.03],[s,0,.03,2*s],[-s,0,.03,2*s]])flat(g,G.box,TRIM,[x,.034,z],[w,.004,d])};
+ if(t.k==='plate'||t.k==='timed'){mk(g,G.box,t.k==='timed'?PM.iron:slab,[0,.008,0],[1.5,.03,1.5]);for(let i=0;i<9;i++)mk(g,G.cylL,glow(0x050303),[(i%3-1)*.46,.024,((i/3|0)-1)*.46],[.09,.006,.09]);if(t.k==='plate')rim(.76);
+  t.mv=new THREE.Group();g.add(t.mv);for(let i=0;i<9;i++)mk(t.mv,G.cone,TM(0xb8bec8,1),[(i%3-1)*.46,.42,((i/3|0)-1)*.46],[.075,.95,.075]);bake(g,[t.mv]);t.mv.position.y=-1}
+ else if(t.k==='dart'||t.k==='boulder'){t.pl=mk(g,G.box,slab,[0,.012,0],[1.05,.045,1.05]);t.pl.userData.keep=1;rim(.55);
+  if(t.k==='dart'){const w=new THREE.Group(),[dx,dz]=DIRS[t.d];w.position.set(t.ex*TS+dx*.97,1.1,t.ey*TS+dz*.97);w.rotation.y=faceY(t.d);world.add(w);mk(w,G.box,PM.iron,[0,0,.02],[.5,.5,.04]);for(const[x,y]of[[-.13,.1],[.13,.1],[0,-.12]])mk(w,G.cylL,glow(0x050303),[x,y,.045],[.05,.01,.05],[Math.PI/2,0,0]);bake(w);setOut(w)}
+  else{const[dx,dz]=DIRS[t.d];flat(world,G.cyl,glow(0x020101),[(t.x+dx*t.r)*TS,WH-.01,(t.y+dz*t.r)*TS],[.86,.01,.86])}}
+ else if(t.k==='crack'){t.dc=flat(g,G.plane,CRKM.clone(),[0,.02,0],1.5,[-Math.PI/2,0,R(0,6)]);t.dc.material.opacity=.55}
+ else if(t.k==='blade'){g.rotation.y=t.ns?0:Math.PI/2;for(const s of[-1,1])mk(g,G.box,glow(0x050303),[s*.985,1.15,0],[.03,1.7,.14]);mk(g,G.box,PM.iron,[0,WH-.05,0],[.3,.1,.3]);
+  const mv=t.mv=new THREE.Group();mv.position.set(0,WH-.05,0);g.add(mv);mk(mv,G.cylL,PM.iron,[0,-.72,0],[.035,1.45,.035]);mk(mv,ext(shape([[-.13,.12],[.13,.12],[.34,-.02,.5,.06],[.4,-.42,0,-.5],[-.4,-.42,-.5,.06],[-.34,-.02,-.13,.12]]),.03,.012),TM(0xc4ccd6,1),[0,-1.5,0]);mk(mv,G.sph,PM.gold,[0,-1.38,0],[.09,.09,.06]);bake(g,[mv])}
+ else if(t.k==='flame'){g.rotation.y=faceY(t.d);mk(g,lathe([[0,0],[.2,0],[.22,.05],[.12,.1],[.09,.22],[.13,.27],[.07,.27],[0,.2]],12),PM.iron,[0,.95,-.98],null,[Math.PI/2,0,0]);for(const s of[-1,1])mk(g,taper([[s*.12,1.05,-.95],[s*.24,1.2,-.88],[s*.2,1.34,-.8]],.035,.006,6),PM.iron);flat(g,G.plane,new THREE.MeshBasicMaterial({map:SHADT,transparent:true,depthWrite:false,opacity:.9}),[0,.018,0],[1.7,2,1],[-Math.PI/2,0,0]);bake(g);t.gl=glowS(g,[0,.95,-.68],0xff7a20,.8,true,.7);t.gl.visible=false}
+ setOut(g)}
+let balls=[],darts=[];
+function buildFeats(){CLUES=[];balls=[];darts=[];
+ for(const f of map.feats){const g=f.g=new THREE.Group(),[dx,dz]=DIRS[f.d],wall=['button','lever','mural','note'].includes(f.k);g.position.set(f.x*TS+dx*(wall?.99:2),0,f.y*TS+dz*(wall?.99:2));if(!wall)g.position.add(new V3(-dx*.55,0,-dz*.55));g.rotation.y=faceY(f.d);world.add(g);FEAT[f.k](g,f);setOut(g)}
+ map.seals.forEach(buildGate);map.chests.forEach(buildChest);map.traps.forEach(buildTrap);
+ for(const p of map.plates){const g=p.g=new THREE.Group();g.position.set(p.x*TS,0,p.y*TS);world.add(g);mk(g,G.box,TM(C3(FLOORS[floorN-1].stone,.75)),[0,.015,0],[1.4,.05,1.4]);mk(g,G.box,TM(C3(FLOORS[floorN-1].stone,.45)),[0,.04,0],[1.2,.012,1.2]);bake(g);p.m=flat(g,G.plane,glyM(p.gl,0xb08850,.85),[0,.055,0],1.05,[-Math.PI/2,0,0]);
+  p.gs=glowS(g,[0,.25,0],0xffc050,1.5,true,.6);p.gs.visible=false;setOut(g)}
+ if(map.grate){const g=map.grateM=new THREE.Group();g.position.set(map.stairs.x*TS,.12,map.stairs.y*TS);world.add(g);mk(g,G.tor,PM.iron,[0,0,0],[.8,.8,.25],[Math.PI/2,0,0]);for(let i=-2;i<=2;i++){const l=Math.sqrt(.64-(i*.27)**2);mk(g,G.cylL,PM.iron,[i*.27,.02,0],[.035,l*2,.035],[Math.PI/2,0,0]);mk(g,G.cylL,PM.iron,[0,.05,i*.27],[.035,l*2,.035],[0,0,Math.PI/2])}mk(g,G.box,PM.gold,[0,.08,0],[.2,.05,.2]);bake(g);setOut(g)}}
+
+/* ---------- using what is in front of you ---------- */
+let useT=-9;
+const featAhead=()=>map.feats.find(f=>f.x===P.x&&f.y===P.y&&f.d===P.dir);
+const ahead=()=>[P.x+DIRS[P.dir][0],P.y+DIRS[P.dir][1]];
+const chestAt=(x,y)=>map.chests.find(c=>c.x===x&&c.y===y&&!c.gone),gateAt=(x,y)=>map.seals.find(s=>s.x===x&&s.y===y&&!s.open),trapAt=(x,y)=>map.traps.find(t=>t.x===x&&t.y===y&&!t.off);
+function useAhead(){const[nx,ny]=ahead(),c=chestAt(nx,ny),f=featAhead(),s=gateAt(nx,ny);if(!c&&!f&&!s)return false;
+ if(performance.now()-useT<550)return true;useT=performance.now();c?openChest(c):f?useFeat(f):inspectGate(s);updPrompt();return true}
+const GTXT={button:'Iron bars, and no lock. Something nearby must raise them. Look for a stone that sits loose.',statue:'A stone slab carved with an eye. It wants something to look upon it.',brazier:'A stone slab carved with a flame. It is waiting for fires to be lit.',runes:'A stone slab carved with a star. Runes on the floor, and an order to walk them in.',riddle:'A stone slab carved with a moon. It opens for those who answer well.'};
+const GCLUE={button:'Barred room: find the loose stone that raises the bars',statue:'Eye gate: give the stone guardian back its missing eye',brazier:'Flame gate: light the cold braziers with your torch',runes:'Star gate: step on the floor runes in the order carved on the wall',riddle:'Moon gate: answer the stone face'};
+function inspectGate(s){msg(GTXT[s.kind],'#e8c890');SFX.locked();clue(s,GCLUE[s.kind])}
+function openSeal(s){if(s.open)return;s.open=true;map.g[s.y][s.x]=0;P.puzzles++;SFX.grind();SFX.solve();P.shake=.3;clue(s,GCLUE[s.kind]);solved(s);
+ const d=distF[K2(s.fx,s.fy)];msg(s.kind==='button'?'Chains rattle and the iron bars rise!':'Stone grinds on stone. '+(d>6?'Somewhere, a sealed room opens!':'The sealed room opens!'),'#ffe08a');explored[K2(s.x,s.y)]=1;buildDist();explore();updPrompt()}
+function useFeat(f){switch(f.k){
+ case'button':if(f.on){msg('The stone is already pressed in.');return}f.on=1;SFX.click();openSeal(f.s);return;
+ case'lever':if(f.on){msg('The lever will not move again.');return}f.on=1;SFX.click();SFX.grind();map.grate=false;solved('grate');P.puzzles++;msg('You haul the lever down. Far off, the grate over the ladder clangs open!','#ffe08a');return;
+ case'note':{const t=NOTES[floorN-1][f.t];SFX.page();ask('Scratched into the wall',t,['Step away']);return}
+ case'mural':msg('Carved in a row: '+f.s.seq.map(i=>GLYPHN[i]).join(', ')+'.','#ffd890');clue(f.s,'Star gate: step on the floor runes in this order: '+f.s.seq.map(i=>GLYPHN[i]).join(', '));SFX.page();return;
+ case'statue':{if(f.on){msg('Both eyes burn. The guardian is content.');return}const k=P.inv.find(i=>i.def.n==="Guardian's Eye");
+  if(!k){msg('One eye burns red. The other socket is empty. "Give me back my sight, and I will open the way."','#ff9a90');clue(f.s,GCLUE.statue+(map.eyes[0]&&mons.some(m=>m.carry)?'. A monster is carrying it: look for a red glitter':''));SFX.locked();return}
+  P.inv.splice(P.inv.indexOf(k),1);f.on=1;f.eye.visible=true;f.g.localToWorld(_v.set(.1,1.655,-.4));burst(PA,_v,40,[0xff3040,0xffa0a0],2.4,.06,.9,-.5);msg('The gem settles into the socket and blazes. "I see you now."','#ff9a90');openSeal(f.s);return}
+ case'brazier':{if(f.on){msg('It burns bright and warm.');return}if(!P.eq.torch){msg('You have no flame to light it with.','#ff9a6a');return}
+  f.on=1;f.s.lit++;const b=f.fp;flame(b,[0,.66,0],.6,0xff9a3a);flame(b,[.06,.66,.04],.38,0xffb050);const l={g:b,y:.95,z:.3,col:0xff9a48};b.updateWorldMatrix(true,false);l.p=b.localToWorld(new V3(0,.95,.3));LSRC.push(l);SFX.fire();burst(PA,l.p,50,[0xff7a20,0xffd070],2.5,.12,.8,-1);
+  clue(f.s,GCLUE.brazier+' ('+f.s.lit+' of '+f.s.need+' lit)');if(f.s.lit>=f.s.need)openSeal(f.s);else msg('The cold brazier roars to life. '+f.s.lit+' of '+f.s.need+' burning.','#ffc070');return}
+ case'riddle':{if(f.on){msg('The stone face has said all it means to say.');return}const[q,a,w]=RIDDLES[f.q],o=[a,...w].sort(()=>Math.random()-.5);f.talk=1.6;SFX.stoneV();clue(f.s,GCLUE.riddle);
+  ask('The stone face speaks','“'+q+'”',[...o,'Say nothing'],i=>{if(i===3){msg('The face waits. It has waited longer than you have been alive.');return}
+   if(o[i]===a){f.on=1;f.talk=1;msg('“'+a+'.” The stone lips crack into a smile.','#90e8ff');openSeal(f.s)}
+   else{f.q=(f.q+1)%RIDDLES.length;f.talk=1;SFX.fire();f.g.localToWorld(_v.set(0,.8,-.1));const[dx,dz]=DIRS[f.d];for(let k=0;k<60;k++)emit(PA,_v.x,_v.y,_v.z,-dx*R(2,5)+R(-.8,.8),R(-.2,1),-dz*R(2,5)+R(-.8,.8),pick([0xff6a10,0xffb040]),.2,.5,-.5,1);
+    msg('“'+o[i]+'?” The mouth yawns open and breathes fire!','#ff9a5a');trapHurt(TD()*.7,'a wrong answer');if(!P.dead)afflict('burn',2)}});return}
+ case'fountain':if(f.on){msg('The basin is dry.');return}f.on=1;f.st.visible=f.wa.visible=f.gl.visible=false;P.dmg=Math.max(0,P.dmg-maxP()*.6);P.ex=0;for(const k in P.st)P.st[k]=0;SFX.drink();sparkleSelf(0x70e0ff);msg('You drink deep. The cold water closes your wounds and quiets your heart.','#9fe8ff');return;
+ case'altar':{if(f.on){msg('The crystal has gone dark.');return}const cost=[100,250,500,900,1500][floorN-1];if(P.gold<cost){msg('A hungry altar. It wants '+cost+' gold, and you have '+P.gold+'.','#d0a0ff');clue(f,'Altar: takes '+cost+' gold and grants a blessing');return}
+  ask('The hungry altar','A crystal hums above a bowl of old coins. Leave '+cost+' gold for a blessing? You carry '+P.gold+'.',['Leave '+cost+' gold','Keep your gold'],i=>{if(i)return;P.gold-=cost;f.on=1;f.cr.visible=f.gl.visible=false;SFX.solve();sparkleSelf(0xb070ff);solved(f);
+   const l=[()=>{P.power+=14;return'Strength floods in. +14 power'},()=>{P.cond=Math.min(.6,P.cond+.12);return'Your heart will never race quite so easily again'},()=>{explored.fill(1);return'Every passage on this floor unrolls in your mind'}];
+   if(P.dmg>maxP()*.4)l.push(()=>{P.dmg=0;return'Every wound closes'},()=>{P.dmg=0;return'Every wound closes'});if(P.eq.torch&&P.eq.torch.burn<P.eq.torch.def.burn*.5)l.push(()=>{P.eq.torch.burn=P.eq.torch.def.burn;return'Your light blazes as if new'});if(P.eq.weapon&&P.eq.weapon.dur<P.eq.weapon.def.dur*.5)l.push(()=>{P.eq.weapon.dur=P.eq.weapon.def.dur;return'Your weapon is made whole again'});
+   if(Object.values(P.eq).some(sticky))l.push(()=>{for(const e of Object.values(P.eq))if(e&&e.def.curse)e.freed=true;return'Your curses crumble to ash'});
+   msg('The crystal drinks the gold. '+pick(l)()+'!','#d8b0ff')});return}}}
+function openChest(c){
+ if(c.open){msg('The chest is empty.');return}
+ if(c.mimic){c.gone=true;c.open=true;map.solid[K2(c.x,c.y)]=0;world.remove(c.g);const n=floorN;
+  const def={name:'Mimic',hp:[0,48,90,170,260][n-1]||30,dmg:[[3,6],[8,13],[15,23],[24,34],[32,44]][n-1],atk:1,spd:.5,xp:8*n,model:'mimic',col:CHC[c.tier][0],mt:CHC[c.tier][1]};spawnMon(def,c.x,c.y);const m=mons[mons.length-1];m.awake=true;m.atkT=.7;m.lunge=1;m.hoard=true;m.o.root.rotation.y=c.g.rotation.y;
+  SFX.smash();monCall(m,1.5);P.shake=.35;P.fear+=10;msg('The chest has TEETH!','#ff7a5a');buildDist();return}
+ c.open=true;P.chests++;SFX.chest();c.gl.visible=c.tr.visible=true;
+ const p=c.g.position.clone().setY(.75),n=2+c.tier+(Math.random()<.4?1:0),got=[];let sum=0;for(let i=0;i<n;i++){const t=rollTreasure(floorN,c.tier>0||i===0);sum+=t.v;got.push(t.t.n)}
+ sum=Math.round(sum*[1,.85,.7,.6,.55][floorN-1]);P.gold+=sum;setTimeout(()=>{SFX.coin();burst(PA,p,46,[0xffe080,0xffffff,0xffb030],3.2,.07,1,3,1.6);floatText(p.clone().setY(1.2),'+'+sum+' gold','#ffd86a',true)},260);
+ const names=[...new Set(got)];msg('The chest is full! '+names.join(', ')+': +'+sum+' gold.','#ffd86a');
+ const it=c.light?rollItem(floorN,'finer'):Math.random()<[.35,.6,.85][c.tier]?rollItem(Math.min(5,floorN+(c.tier===2?1:0))):null;
+ if(it){dropItem(it,P.x,P.y);msg('Beneath the gold lies something more: '+it.def.n+'.',RAR[it.def.r]);const g=gitems[gitems.length-1].mesh;g.position.lerp(new V3(c.g.position.x,0,c.g.position.z),.4)}
+ if(c.trap){if(tierNow>=4)msg('Your light catches a tripwire under the lid. You snip it.','#a8e0a0');else{msg('A needle snaps out of the lock! Green gas hisses from the lid.','#9aff6a');for(let k=0;k<30;k++)emit(PN,p.x+R(-.3,.3),p.y,p.z+R(-.3,.3),R(-.6,.6),R(.1,.8),R(-.6,.6),0x6ac040,.3,1.6,-.1,1);trapHurt(TD()*.35,'a chest needle');if(!P.dead)afflict('poison',6)}}}
+
+/* ---------- traps ---------- */
+const TD=()=>[7,12,19,27,36][floorN-1]*R(.85,1.15);
+function trapHurt(raw,what){if(P.dead||trans>0)return;const d=Math.max(1,Math.round(raw*(1-(P.eq.armor?P.eq.armor.def.ar:0)*.7)));P.dmg+=d;exert(d*.4);P.lastHit=T;P.shake=.28;SFX.hurt();
+ const e=$('hb');e.style.transition='none';e.style.opacity=1;requestAnimationFrame(()=>{e.style.transition='opacity .6s';e.style.opacity=0});if(P.dmg>=maxP())die({cause:'trap',what})}
+function trapMon(x,y,dmg,t){const m=monAt(x,y);if(!m||!m.awake||m.def.boss||(t&&t.mh>T))return;if(t)t.mh=T+.9;dmg=Math.round(dmg);m.hp-=dmg;m.flash=1;const hp=hitPos(m);floatText(hp.clone().add(new V3(0,.25,0)),''+dmg,'#ffb060');burst(PN,hp,14,bloodOf(m),2.6,.07,.6,6);if(m.hp<=0)killMon(m)}
+function stepOn(x,y){
+ const p=map.plates.find(q=>q.x===x&&q.y===y);if(p&&!p.s.open){const s=p.s,set=map.plates.filter(q=>q.s===s);
+  if(p.gl===s.seq[s.at]){s.at++;p.lit=1;SFX.rune(s.at);if(s.at>=s.seq.length)openSeal(s);else msg('The '+GLYPHN[p.gl]+' rune lights up.','#ffd890')}
+  else if(!p.lit){if(s.at>0){set.forEach(q=>q.lit=0);s.at=0;SFX.zap();burst(PA,new V3(x*TS,.4,y*TS),30,[0x90c0ff,0xffffff],3,.06,.4);msg('The '+GLYPHN[p.gl]+' rune bites! The others go dark.','#a0c0ff');trapHurt(TD()*.3,'a rune')}else{SFX.click();msg('The '+GLYPHN[p.gl]+' rune stays dark. Not this one first.','#b8a890')}}}
+ const t=trapAt(x,y);if(!t||t.s)return;
+ if(t.k==='plate'){t.s=1;t.t=.17;SFX.click()}
+ if(t.k==='dart'){t.s=1;t.t=.5;SFX.click();msg('Click. Something in the wall winds back. Move!','#ffb070')}
+ if(t.k==='boulder'){t.s=1;t.t=.8;SFX.click();AMBS.rumble(2);P.shake=.5;msg('Click. The ceiling rumbles. RUN!','#ff9060')}
+ if(t.k==='crack'){t.s=1;t.t=0;SFX.crackle();P.shake=.15;t.dc.material.opacity=1;t.dc.scale.setScalar(1.95);msg('The floor groans and splits under your feet!','#ffb070');tip('crack','Linger here, or step on it again, and you will drop to the next floor.')}}
+function fall(){if(trans>0||P.dead)return;goDown('The floor gives way!',true)}
+function updTraps(dt){const hot=(t)=>P.x===t.x&&P.y===t.y&&P.mt>.45&&T>t.hit;
+ for(const t of map.traps){const dx=t.x*TS-camera.position.x,dz=t.y*TS-camera.position.z,nr=dx*dx+dz*dz<700;t.g.visible=nr;
+  if(t.k==='plate'){if(t.s===1){t.t-=dt;if(t.t<=0){t.s=2;t.t=1.3;SFX.spikes();if(P.x===t.x&&P.y===t.y)trapHurt(TD(),'a bed of spikes');trapMon(t.x,t.y,TD()*1.6)}}else if(t.s===2){t.t-=dt;if(t.t<=0&&!(P.x===t.x&&P.y===t.y))t.s=0}
+   const y=t.s===2?0:-1;t.mv.position.y+=(y-t.mv.position.y)*Math.min(1,dt*(y?4:28))}
+  else if(t.k==='timed'){const o=t.ph;t.ph=(t.ph+dt)%3;const up=t.ph>2.15,w=t.ph>1.75;if(up&&o<=2.15&&nr)soundAt({x:t.x,y:t.y,def:{}},()=>SFX.spikes(),.8);const y=up?0:w?-.78:-1;t.mv.position.y+=(y-t.mv.position.y)*Math.min(1,dt*(up?28:7));
+   if(up&&t.ph<2.85){if(hot(t)){t.hit=T+1;trapHurt(TD(),'a spike trap')}trapMon(t.x,t.y,TD()*1.4,t)}}
+  else if(t.k==='blade'){const a0=Math.sin(t.ph*2.3);t.ph+=dt;const a=Math.sin(t.ph*2.3);t.mv.rotation.z=a*1.05;if(a0*a<=0&&nr)soundAt({x:t.x,y:t.y,def:{}},()=>SFX.whoosh(),1);
+   if(Math.abs(a)<.34){if(hot(t)){t.hit=T+.9;trapHurt(TD()*1.25,'a swinging blade')}trapMon(t.x,t.y,TD()*2,t)}}
+  else if(t.k==='flame'){const o=t.ph;t.ph=(t.ph+dt)%3.6;const on=t.ph>2.3&&t.ph<3.4,w=t.ph>1.8&&!on&&t.ph<3.4;t.gl.visible=on||w;if(t.ph>2.3&&o<=2.3&&nr)soundAt({x:t.x,y:t.y,def:{}},()=>SFX.fire(),.9);
+   if(nr){const[wx,wz]=DIRS[t.d],bx=t.x*TS+wx*.7,bz=t.y*TS+wz*.7;if(w&&Math.random()<dt*30)emit(PA,bx,.95,bz,-wx*.6,R(.1,.4),-wz*.6,0xffa040,.06,.4,-.4,1);if(on)for(let i=0;i<3;i++)emit(PA,bx,.95+R(-.05,.05),bz,-wx*R(2.6,4.2)+R(-.35,.35)*(wz?1:.3),R(-.3,.7),-wz*R(2.6,4.2)+R(-.35,.35)*(wx?1:.3),pick([0xff5a10,0xff9a30,0xffe080]),.24,.42,-1,.6)}
+   if(on){if(hot(t)){t.hit=T+1;trapHurt(TD()*.8,'a jet of flame');if(!P.dead)afflict('burn',3)}trapMon(t.x,t.y,TD()*1.4,t)}}
+  else if(t.k==='dart'&&t.s===1){t.t-=dt;t.pl.position.y=-.012;if(t.t<=0){t.s=2;t.t=5;SFX.dart();const[dx,dz]=DIRS[t.d];for(const[a,b]of[[-.13,.1],[.13,.1],[0,-.12]]){const g=new THREE.Group();mk(g,G.cylL,PM.wood,[0,0,0],[.012,.34,.012],[Math.PI/2,0,0]);mk(g,G.coneL,TM(0xc8d0d8,1),[0,0,.2],[.03,.1,.03],[Math.PI/2,0,0]);for(const s of[0,1])mk(g,G.box,TM(0xc03030),[0,0,-.15],[s?.08:.006,s?.006:.08,.08]);bake(g);setOut(g);g.position.set(t.ex*TS+dx*.8+(dz?a:0),1.1+b,t.ey*TS+dz*.8+(dx?a:0));g.rotation.y=Math.atan2(-dx,-dz);world.add(g);darts.push({g,dx:-dx,dy:-dz,life:0})}}}
+  else if(t.k==='dart'&&t.s===2){t.t-=dt;if(t.t<=0&&!(P.x===t.x&&P.y===t.y)){t.s=0;t.pl.position.y=.012}}
+  else if(t.k==='boulder'&&t.s===1){t.t-=dt;t.pl.position.y=-.012;if(t.t<=0){t.s=2;t.off=true;const[dx,dz]=DIRS[t.d],g=new THREE.Group();mk(g,jitter(new THREE.IcosahedronGeometry(1,1),.07,3),PM.stone,[0,0,0],.84);for(let i=0;i<7;i++){const v=new V3(R(-1,1),R(-1,1),R(-1,1)).normalize();mk(g,G.sphL,PM.dark,[v.x*.8,v.y*.8,v.z*.8],[.12,.12,.12])}bake(g);setOut(g);g.position.set((t.x+dx*t.r)*TS,WH+.6,(t.y+dz*t.r)*TS);world.add(g);balls.push({g,dx:-dx,dy:-dz,vy:0,roll:0,v:3,snd:0,hit:0})}}
+  else if(t.k==='crack'&&t.s===1&&P.x===t.x&&P.y===t.y){t.t+=dt;if(Math.random()<dt*20)emit(PN,t.x*TS+R(-.8,.8),.05,t.y*TS+R(-.8,.8),0,R(.2,.6),0,0x8a7a68,.1,.6,1,1);if(t.t>1.6)fall()}
+  else if(t.k==='crack'&&t.s===1)t.s=2;else if(t.k==='crack'&&t.s===2&&P.x===t.x&&P.y===t.y&&P.mt>.8)fall()}
+ for(const d of darts.slice()){const q=d.g.position;d.life+=dt;q.x+=d.dx*15*dt;q.z+=d.dy*15*dt;const x=Math.round(q.x/TS),y=Math.round(q.z/TS);let hit=false;if(x===P.x&&y===P.y){hit=true;if(!(darts.ht>T)){darts.ht=T+.5;trapHurt(TD()*.9,'a dart trap');if(floorN>=2&&Math.random()<.5&&!P.dead)afflict('poison',5)}}else if(monAt(x,y)){trapMon(x,y,TD()*.6);hit=true}else if(!isFloor(x,y)||d.life>2){hit=true;burst(PA,q,5,[0xffffff,0xffd090],1.5,.03,.2)}
+  if(hit){world.remove(d.g);darts.splice(darts.indexOf(d),1)}}
+ for(const b of balls.slice()){const q=b.g.position;if(q.y>.86){b.vy-=16*dt;q.y=Math.max(.86,q.y+b.vy*dt);if(q.y===.86){SFX.rock();P.shake=.5;burst(PN,q,30,[0x8a7a6a,0x5a4a3a],3,.14,.9,5)}continue}
+  b.v=Math.min(7.6,b.v+dt*4);q.x+=b.dx*b.v*dt;q.z+=b.dy*b.v*dt;b.g.rotation.set(b.dy?b.dy*(b.roll+=b.v*dt/.86):0,0,b.dx?-b.dx*(b.roll+=b.v*dt/.86):0);b.snd-=dt;const x=Math.round(q.x/TS),y=Math.round(q.z/TS);
+  if(b.snd<=0){b.snd=.16;soundAt({x,y,def:{},dd:Math.hypot(x-P.x,y-P.y)},()=>{noise(.2,.7,190);tone('sine',55,34,.18,.5)},1.2)}if(Math.random()<dt*25)emit(PN,q.x-b.dx*.7+R(-.5,.5),.1,q.z-b.dy*.7+R(-.5,.5),0,R(.3,.8),0,0x8a7a68,.16,.8,1,1);
+  if(x===P.x&&y===P.y&&T>b.hit){b.hit=T+2;P.shake=.6;trapHurt(TD()*1.7,'a rolling boulder')}trapMon(x,y,TD()*3,b);
+  const nx=x+b.dx,ny=y+b.dy;if((q.x-x*TS)*b.dx+(q.z-y*TS)*b.dy>=0){const c=map.g[ny]&&map.g[ny][nx];if(c===2){openDoor(doorAt(nx,ny),x,y,true)}else if(!isFloor(nx,ny)){SFX.rock();SFX.smash();P.shake=Math.max(P.shake,.4);burst(PN,q,60,[0x8a7a6a,0x5a4a3a,0xa89880],4.5,.17,1.3,6,1.5);world.remove(b.g);balls.splice(balls.indexOf(b),1)}}}}
+
+function updFeats(dt){
+ for(const s of map.seals){const k=s.open?Math.min(1,(s.an||0)+dt*(s.kind==='button'?.9:.55)):0;if(s.open&&s.an!==1){s.an=k;s.mv.position.y=s.kind==='button'?k*2.45:-k*2.5;if(s.kind!=='button'&&Math.random()<dt*40)emit(PN,s.x*TS+R(-.9,.9),.1,s.y*TS+R(-.9,.9),R(-.5,.5),R(.4,1.2),R(-.5,.5),0x8a7a68,.13,1,2,1)}}
+ for(const f of map.feats){const dx=f.g.position.x-camera.position.x,dz=f.g.position.z-camera.position.z,d2=dx*dx+dz*dz;f.g.visible=d2<900;if(d2>200)continue;
+  if(f.k==='button'){f.mv.position.z+=((f.on?-.07:-.01)-f.mv.position.z)*Math.min(1,dt*9);if(!f.on&&Math.random()<dt*1.1){f.mv.localToWorld(_v.set(R(-.2,.2),R(-.1,.1),.1));emit(PA,_v.x,_v.y,_v.z,0,R(.02,.1),0,0xffe8b0,.07,.7,0,0)}}
+  else if(f.k==='lever')f.mv.rotation.x+=((f.on?.75:-.75)-f.mv.rotation.x)*Math.min(1,dt*6);
+  else if(f.k==='mural')f.gl.forEach((g,i)=>g.material.color.set(f.s.open||i<f.s.at?0xfff0a0:0xc8904a));
+  else if(f.k==='riddle'){f.talk=Math.max(0,(f.talk||0)-dt);f.mv.position.y=.82-(f.talk>0?Math.abs(Math.sin(T*9))*.16:Math.max(0,Math.sin(T*.8))*.015);const e=.8+Math.sin(T*2)*.2+(f.talk>0?.5:0);f.ey.forEach(q=>q.scale.setScalar(f.on?.35:e))}
+  else if(f.k==='fountain'&&!f.on){if(Math.random()<dt*14){f.g.localToWorld(_v.set(R(-.2,.2),.78,-.38+R(-.1,.1)));emit(PA,_v.x,_v.y,_v.z,R(-.4,.4),R(.4,.9),R(-.4,.4),0x9fe8ff,.05,.45,3,0)}f.dr=(f.dr||0)-dt;if(f.dr<=0){f.dr=R(.5,.9);soundAt({x:f.x,y:f.y,def:{}},()=>swell(.8,.16,1700,'bandpass'),.8)}}
+  else if(f.k==='altar'&&!f.on){f.cr.rotation.y+=dt*1.2;f.cr.position.y=1.5+Math.sin(T*1.7)*.05;if(Math.random()<dt*6){f.g.localToWorld(_v.set(R(-.3,.3),R(1,1.4),-.45));emit(PA,_v.x,_v.y,_v.z,0,R(.2,.5),0,0xc080ff,.05,1.2,-.1,0)}}}
+ for(const c of map.chests){if(c.gone)continue;if(c.open){c.ang+=(1.9-c.ang)*Math.min(1,dt*7);c.li.rotation.x=-c.ang}else if(c.mimic){c.wob-=dt;if(c.wob<0){const k=-c.wob;c.li.rotation.x=-Math.max(0,Math.sin(k*5))*.13;if(k>1.3){c.wob=R(4,9);c.li.rotation.x=0}}}}
+ for(const p of map.plates){const on=p.lit||p.s.open;if(p.on!==on){p.on=on;p.m.material.color.set(on?0xfff2a8:0xb08850);p.m.material.opacity=on?1:.85;p.gs.visible=!!on}}
+ if(map.grateM&&!map.grate&&map.grateM.visible){const g=map.grateM;g.position.y+=dt*1.2;g.rotation.z+=dt*1.4;if(g.position.y>1.5)g.visible=false}
+ for(const m of mons)if(m.carry&&!m.dead&&Math.random()<dt*7){const r=m.o.root.position;emit(PA,r.x+R(-.3,.3),R(.5,1.4),r.z+R(-.3,.3),0,R(.2,.5),0,0xff3040,.09,.9,0,0)}}
 
 /* ---------- floor geometry & decor ---------- */
 function buildFloor(n){const mr=Math.random;Math.random=mulberry(hashStr(SEED+'/'+n));try{buildFloor0(n)}finally{Math.random=mr}}
@@ -1622,15 +2011,15 @@ function buildFloor0(n){
    [.55*bl,.55*br,.92,.55*bl,.92,.92].forEach(v=>wc.push(v,v,v));
    lp.push(...a,...d,...b,...c)})}
  const geo=(p,u,c,nrm)=>{const g=new THREE.BufferGeometry();g.setAttribute('position',new THREE.Float32BufferAttribute(p,3));if(u)g.setAttribute('uv',new THREE.Float32BufferAttribute(u,2));if(c)g.setAttribute('color',new THREE.Float32BufferAttribute(c,3));if(nrm)g.setAttribute('normal',new THREE.Float32BufferAttribute(nrm,3));else g.computeVertexNormals();return g};
- const wm=TM(th.wall,0,{vertexColors:true}),fm=TM(th.floor,0,{vertexColors:true}),cm=TM(th.ceil);
- wm.userData.tex=wallTex(th.wall,n);fm.userData.tex=floorTex(th.floor,n);cm.userData.tex=ceilTex(th.ceil,n);
- if(th.lava){fm.userData.emap=floorTex(0,5,1);fm.emissive=new THREE.Color(0xff6a20)}
- world.userData.mats=[[wm,th.wall],[fm,th.floor],[cm,th.ceil]];
+ (world.userData.mats||[]).forEach(m=>{m.map.dispose();if(m.emissiveMap)m.emissiveMap.dispose();m.dispose()});
+ const wm=TMW(wallTex(th.wall,n)),fm=TMW(floorTex(th.floor,n),th.lava?{emissiveMap:floorTex(0,5,1),emissive:new THREE.Color(0xff6a20)}:{}),cm=TMW(ceilTex(th.ceil,n),{vertexColors:false});
+ world.userData.mats=[wm,fm,cm];
  world.add(new THREE.Mesh(geo(wp,wu,wc,wn),wm),new THREE.Mesh(geo(fp,fu,fc),fm),new THREE.Mesh(geo(cp,cu),cm));
  const ln=new THREE.LineSegments(geo(lp),LINE);ln.userData.out=1;world.add(ln);
  // decor
  const decor=new THREE.Group(),loose=new THREE.Group();world.add(decor,loose);
- const used=new Set(),key=(x,y)=>x+','+y;used.add(key(map.start.x,map.start.y));if(map.stairs)used.add(key(map.stairs.x,map.stairs.y));
+ const used=new Set(),key=(x,y)=>x+','+y;used.add(key(map.start.x,map.start.y));if(map.stairs)used.add(key(map.stairs.x,map.stairs.y));for(const i of map.used)used.add(key(i%MW,(i/MW)|0));
+ const taken=new Set(map.feats.map(f=>f.x+','+f.y+','+f.d));
  const place=(fn,x,y,dir,off,lat,arg)=>{const g=new THREE.Group();if(dir<0)dir=null;const[dx,dz]=dir!=null?DIRS[dir]:[0,0];
   g.position.set(x*TS+dx*off+(dx?0:R(-lat,lat)),0,y*TS+dz*off+(dz?0:R(-lat,lat)));g.rotation.y=dir!=null?Math.atan2(-dx,-dz)+R(-.4,.4):R(0,6.28);decor.add(g);fn(g,arg);return g};
  const inRoom=(x,y)=>map.rooms.some(r=>x>=r.x&&x<r.x+r.w&&y>=r.y&&y<r.y+r.h);
@@ -1642,7 +2031,7 @@ function buildFloor0(n){
    const a=W(x+i,y),b=W(x,y+j),c=W(x+i,y+j);if((a&&b)||(c&&!a&&!b)){corners.add(ck);const g=new THREE.Group();g.position.set(x*TS+i,0,y*TS+j);if(inHall(x,y))g.scale.y=HH/WH;decor.add(g);column(g,n)}}
   const room=inRoom(x,y);
   // arches across straight corridors
-  if(!room&&nW===2&&((walls[0]&&walls[2])||(walls[1]&&walls[3]))&&(x+y)%3===0){const g=new THREE.Group();g.position.set(x*TS,0,y*TS);if(walls[0])g.rotation.y=Math.PI/2;decor.add(g);arch(g,n)}
+  if(!room&&nW===2&&((walls[0]&&walls[2])||(walls[1]&&walls[3]))&&(x+y)%3===0&&!used.has(key(x,y))){const g=new THREE.Group();g.position.set(x*TS,0,y*TS);if(walls[0])g.rotation.y=Math.PI/2;decor.add(g);arch(g,n)}
   if(used.has(key(x,y)))continue;
   const hl=inHall(x,y);if(Math.random()<.09&&!hl)place(PROPS.hang,x,y,null,0,.4);
   if(room&&nW>0){const d=walls.findIndex(Boolean);
@@ -1652,7 +2041,7 @@ function buildFloor0(n){
   else if(!room&&Math.random()<.05&&!used.has(key(x,y)))place(PROPS[Math.random()<.5?'rocks':'bones'],x,y,walls.findIndex(Boolean),.6,.3)}
  // sconces & banners on room walls
  const btex=th.banner?bannerTex(...th.banner):null;
- for(const r of map.rooms){if(r.hall)continue;const edge=[];for(let y=r.y;y<r.y+r.h;y++)for(let x=r.x;x<r.x+r.w;x++)DIRS.forEach(([dx,dy],d)=>{if(W(x+dx,y+dy))edge.push([x,y,d])});
+ for(const r of map.rooms){if(r.hall)continue;const edge=[];for(let y=r.y;y<r.y+r.h;y++)for(let x=r.x;x<r.x+r.w;x++)DIRS.forEach(([dx,dy],d)=>{if(Ws(x+dx,y+dy)&&!taken.has(x+','+y+','+d)&&!map.solid[x+y*MW])edge.push([x,y,d])});
   for(let k=0;k<(r.w*r.h>20?2:1);k++){const[x,y,d]=pick(edge);const g=new THREE.Group(),[dx,dz]=DIRS[d];g.position.set(x*TS+dx*.97,1.45,y*TS+dz*.97);g.rotation.y=Math.atan2(-dx,-dz);decor.add(g);sconce(g)}
   if(btex&&Math.random()<.6){const[x,y,d]=pick(edge),g=new THREE.Group(),[dx,dz]=DIRS[d];g.position.set(x*TS+dx*.96,0,y*TS+dz*.96);g.rotation.y=Math.atan2(-dx,-dz);decor.add(g);banner(g,btex)}}
  // ladder down
@@ -1663,13 +2052,13 @@ function buildFloor0(n){
   bake(g);const rune=mk(g,G.tor,new THREE.MeshBasicMaterial({color:0x60c0ff}),[0,.03,0],[.92,.92,.15],[Math.PI/2,0,0]);map.rune=rune;glowS(g,[0,.3,0],0x60c0ff,2.2,true,.5)}
  // the wyrm's hall
  if(map.hall){const h=map.hall;
-  for(let i=0;i<16;i++){const x=h.x+RI(0,h.w-1),y=h.y+RI(0,h.h-1);if(map.g[y][x]||used.has(key(x,y))||(x===h.cx&&y===h.cy))continue;used.add(key(x,y));const g=new THREE.Group();g.position.set(x*TS+R(-.5,.5),0,y*TS+R(-.5,.5));decor.add(g);PROPS[i%5?'gold':'chest'](g)}
+  for(let i=0;i<16;i++){const x=h.x+RI(0,h.w-1),y=h.y+RI(0,h.h-1);if(map.g[y][x]||used.has(key(x,y))||(x===h.cx&&y===h.cy))continue;used.add(key(x,y));if(map.solid[x+y*MW])continue;dropGold(mkPile(5),x,y)}
   for(const[px,py]of[[12,5],[20,5],[12,9],[20,9]])for(const[dx,dy]of[[0,1],[0,-1]]){if(map.g[py+dy][px])continue;const g=new THREE.Group();g.position.set(px*TS,0,(py+dy)*TS+dy*-.35);decor.add(g);PROPS.brazier(g,0xff7a2a)}
   for(let i=0;i<5;i++){const g=new THREE.Group();g.position.set((h.x+2+i*2.5)*TS,0,(h.y+h.h-1)*TS+.4);g.rotation.y=.3;decor.add(g);mk(g,taper([[0,0,0],[.2,1.1,-.2],[.6,1.7,-.4],[1.1,1.9,-.5]],.07,.03,6),PM.bone)}}
- if(map.vault){const v=map.vault;for(let i=0;i<5;i++){const g=new THREE.Group();g.position.set((v.x+RI(0,2))*TS+R(-.5,.5),0,(v.y+RI(0,2))*TS+R(-.5,.5));decor.add(g);PROPS[i?'gold':'chest'](g)}}
  bake(decor);
  for(const d of map.doors)buildDoor(d,n);
  for(const q of map.secrets)buildSecret(q,wm);
+ buildFeats();
  LSRC=LSRC.filter(l=>l.g);LSRC.forEach(l=>{l.p=l.g.localToWorld(new V3(0,l.y,l.z||0))});
  projFl.length=0;hallLight.intensity=0;if(map.hall)hallLight.position.set(map.hall.cx*TS,3.6,map.hall.cy*TS);
  // player
@@ -1678,7 +2067,7 @@ function buildFloor0(n){
  P.dir=bd;P.yaw=P.tyaw=-bd*Math.PI/2;P.from.set(P.x*TS,0,P.y*TS);P.to.copy(P.from);P.mt=1;
  // monsters
  const far=bfs(map,P.x,P.y,true);
- const free=(min,inHall)=>{for(let t=0;t<600;t++){const x=RI(1,MW-2),y=RI(1,MH-2);if(!isFloor(x,y)||monAt(x,y))continue;const i=x+y*MW;if(far[i]<min||far[i]>=999)continue;
+ const free=(min,inHall)=>{for(let t=0;t<600;t++){const x=RI(1,MW-2),y=RI(1,MH-2);if(!isFloor(x,y)||monAt(x,y))continue;const i=x+y*MW;if(far[i]<min||far[i]>=999||map.used.has(i))continue;
   if(map.stairs&&x===map.stairs.x&&y===map.stairs.y)continue;const h=map.hall;const ih=h&&x>=h.x&&x<h.x+h.w&&y>=h.y&&y<h.y+h.h;if(inHall!==undefined&&ih!==inHall)continue;return{x,y}}return null};
  const pool=MON.filter(m=>m.fl[0]<=n&&n<=m.fl[1]);
  const count=[13,15,17,19,16][n-1];
@@ -1686,14 +2075,18 @@ function buildFloor0(n){
  if(map.hall){spawnMon(BOSS,map.hall.cx,map.hall.cy);for(let i=0;i<2;i++){const p=free(5,true);if(p)spawnMon(MON.find(m=>m.name==='Drakeling'),p.x,p.y)}}
  // items
  const placed=[];const spot=(min,inHall)=>{for(let k=0;k<40;k++){const p=free(min,inHall);if(p&&placed.every(q=>Math.abs(q.x-p.x)+Math.abs(q.y-p.y)>=7)){placed.push(p);return p}}return null};
- for(let i=0;i<3+Math.ceil(n/2);i++){const p=spot(4);if(p)dropItem(rollItem(n),p.x,p.y)}
- {const p=spot(10);if(p)dropItem(rollItem(n,'torch'),p.x,p.y)}
+ for(let i=0;i<1+Math.floor(n/2);i++){const p=spot(4);if(p)dropItem(rollItem(n),p.x,p.y)}
+  // a pine torch near the start and one deeper in, plus one chance at something finer. supply() tops up the pine as you explore
+ for(const[a,b]of[[6,13],[15,40]]){let p=null;for(let k=0;k<60&&!p;k++){const q=free(a,n===5?false:undefined);if(q&&far[q.x+q.y*MW]<=b&&(k>40||placed.every(o=>Math.abs(o.x-q.x)+Math.abs(o.y-q.y)>=6)))p=q}if(p){placed.push(p);if(a<10||P.inv.reduce((q,i)=>q+(i.def.t==='torch'?i.burn:0),0)<500)dropItem(mkItem(byName('Pine Torch')),p.x,p.y)}}
+ {const p=spot(10);if(p)dropItem(rollItem(n,'finer'),p.x,p.y)}
+ {const p=spot(9);if(p)dropItem(rollItem(n,'weapon'),p.x,p.y)}
  {const p=spot(6);if(p)dropItem(rollItem(n,'potion'),p.x,p.y)}
- if(map.vault){const v=map.vault,p=spot(8);if(p)dropItem(mkItem(byName('Iron Key')),p.x,p.y);
-  dropItem(rollItem(Math.min(5,n+1)),v.cx,v.cy);dropItem(rollItem(n),v.cx+pick([-1,1]),v.cy+pick([-1,1]));if(Math.random()<.6)dropItem(rollItem(n,'potion'),v.cx+pick([-1,1]),v.cy+pick([-1,1]))}
- for(const q of map.secrets)dropItem(Math.random()<.35?rollItem(n,'torch'):rollItem(Math.min(5,n+1)),q.ax,q.ay);
- {const gp=[];for(let i=0;i<5+n;i++){for(let k=0;k<30;k++){const p=free(3,n===5?false:undefined);if(p&&gp.every(q=>Math.abs(q.x-p.x)+Math.abs(q.y-p.y)>=5)){gp.push(p);dropGold(rollTreasure(n),p.x,p.y);break}}}}
- if(map.vault){const v=map.vault;dropGold(rollTreasure(n,1),v.cx,v.cy-1);dropGold(rollTreasure(n,1),v.cx+pick([-1,1]),v.cy+1)}
+ if(map.vault){const v=map.vault,p=spot(8)||free(5,n===5?false:undefined)||free(1);if(p)dropItem(mkItem(byName('Iron Key')),p.x,p.y);
+  dropItem(rollItem(Math.min(5,n+1)),v.cx,v.cy);const px=v.dy?1:0,py=v.dx?1:0;for(const k of[-1,1])dropGold(mkPile(n),v.cx+px*k,v.cy+py*k)}
+ for(const q of map.seals)if(q.room){const px=q.dy?1:0,py=q.dx?1:0;dropGold(mkPile(n),q.cx+px,q.cy+py);if(Math.random()<.5)dropGold(rollTreasure(n,1),q.cx-px,q.cy-py)}
+ for(const e of map.eyes){const eye=mkItem(byName("Guardian's Eye")),c=mons.filter(m=>!m.def.boss&&!m.carry&&!inHall(m.x,m.y)&&far[m.x+m.y*MW]>=8);if(e.guard&&c.length)pick(c).carry=eye;else{const p=spot(9)||free(5,n===5?false:undefined)||free(1);if(p)dropItem(eye,p.x,p.y)}}
+ for(const q of map.secrets)dropItem(Math.random()<.35?rollItem(n,'finer'):rollItem(Math.min(5,n+1)),q.ax,q.ay);
+ {const gp=[];for(let i=0;i<4+n;i++){for(let k=0;k<30;k++){const p=free(3,n===5?false:undefined);if(p&&gp.every(q=>Math.abs(q.x-p.x)+Math.abs(q.y-p.y)>=5)){gp.push(p);dropGold(rollTreasure(n),p.x,p.y);break}}}}
  for(const q of map.secrets)dropGold(rollTreasure(n,1),q.ax,q.ay);
  if(map.hall)for(let i=0;i<8;i++){const p=free(4,true);if(p)dropGold(rollTreasure(5,1),p.x,p.y)}
  if(n===5){const p=free(8,false);if(p)dropItem(mkItem(byName('Dragonbane')),p.x,p.y)}
@@ -1702,7 +2095,8 @@ function buildFloor0(n){
  buildDist();explore();setVis(true);
  scene.traverse(c=>{if(c.userData.out)c.visible=outlinesOn});
 }
-function treasureModel(t){const g=new THREE.Group(),m=TM(t.c,1),gm=c=>TM(c,1,{emissive:C3(c,.35)});
+function treasureModel(t){if(t.k==='pile'){const g=new THREE.Group();PROPS.gold(g);g.scale.setScalar(.85);return bake(g)}
+ const g=new THREE.Group(),m=TM(t.c,1),gm=c=>TM(c,1,{emissive:C3(c,.35)});
  if(t.k==='coins'){mk(g,lathe([[0,0],[.26,0],[.2,.06],[.1,.11],[0,.12]],12),m);for(let i=0;i<3;i++)mk(g,G.cyl,m,[R(-.12,.12),.12+i*.025,R(-.12,.12)],[.06,.012,.06],[R(-.3,.3),0,R(-.3,.3)]);for(let i=0;i<7;i++)mk(g,G.cylL,m,[R(-.3,.3),R(.01,.04),R(-.3,.3)],[.05,.012,.05],[R(-.5,.5),0,R(-.5,.5)])}
  else if(t.k==='gem'){mk(g,G.oct,gm(t.c),[0,.16,0],[.1,.15,.1]);mk(g,G.sph,glow(0xffffff),[-.03,.2,.06],.018)}
  else if(t.k==='chalice'){mk(g,lathe([[0,0],[.11,0],[.1,.02],[.025,.05],[.022,.16],[.09,.2],[.12,.34],[.105,.34],[.075,.22],[0,.2]],14),m);mk(g,G.oct,gm(0xff3050),[0,.27,.11],.025);mk(g,G.oct,gm(0x4a8aff),[0,.27,-.11],.025)}
@@ -1736,7 +2130,7 @@ function updWorld(dt){
  for(const d of map.doors){if(!d.root)continue;const tgt=d.open?1:0;d.ang+=(tgt-d.ang)*Math.min(1,dt*5);d.shake=Math.max(0,d.shake-dt*4);
   d.piv.rotation.y=d.sign*1.6*d.ang+Math.sin(T*60)*d.shake*.05}
  for(const q of map.secrets){if(q.open){if(q.block.visible){q.drop+=dt*.7;q.block.position.y=-WH*Math.min(1,q.drop);if(Math.random()<dt*30)emit(PN,q.x*TS+R(-1,1),.1,q.y*TS+R(-1,1),R(-.5,.5),R(.5,1.2),R(-.5,.5),0x8a7a68,.12,1,2,1);if(q.drop>=1)q.block.visible=false}continue}
-  q.crack.visible=tierNow>=3;const dd=distF[q.fx+q.fy*MW];if(dd>5)continue;
+  q.crack.visible=tierNow>=4;const dd=distF[q.fx+q.fy*MW];if(dd>5)continue;
   q.draftT-=dt;if(q.draftT<=0){q.draftT=R(2.5,5);soundAt({x:q.x,y:q.y,dd,def:{}},v=>{swell(1.6,.22*v,R(500,900),'bandpass');swell(1.2,.1*v,2600,'bandpass',.3)},1)}
   if(tierNow>=1&&Math.random()<dt*4){const[dx,dz]=DIRS[q.d];emit(PN,q.x*TS-dx*1.05+R(-.9,.9)*(dz?1:0),R(.2,2.2),q.y*TS-dz*1.05+R(-.9,.9)*(dx?1:0),-dx*R(.2,.5),R(-.05,.05),-dz*R(.2,.5),0xb8a890,.035,2.2,0,.2)}}}
 const WEBM=new THREE.MeshBasicMaterial({map:WEBT,transparent:true,depthWrite:false,side:THREE.DoubleSide,opacity:.8});
@@ -1783,7 +2177,7 @@ function updHud(b){
 function updGear(){
  const w=P.eq.weapon,t=P.eq.torch;
  $('gw').textContent=w?w.def.n:'Bare hands';$('gw').style.color=w?RAR[w.def.r]:'';
- $('gws').textContent=w?w.def.d[0]+'–'+w.def.d[1]+' dmg · '+w.def.cd+'s · '+TRAIT[w.def.m][0]:'';
+ $('gws').textContent=w?w.def.d[0]+'–'+w.def.d[1]+' dmg · '+w.def.cd+'s · '+TRAIT[w.def.m][0]:fists().d.join('–')+' dmg · find a weapon';{const e=$('wear'),k=w?w.dur/w.def.dur:0;e.firstChild.style.width=k*100+'%';e.className=k<=.25?'lo':''}
  $('gt').textContent=t?t.def.n:'No light';$('gtv').textContent='· '+VIS[t?t.def.tier:0].name+' vision';
  $('gp').textContent='Power '+maxP()+' · Armour '+Math.round((P.eq.armor?P.eq.armor.def.ar:0)*100)+'%'+(P.eq.shield?' · Block '+Math.round(P.eq.shield.def.blk*100)+'%':'');
 }
@@ -1791,9 +2185,19 @@ function updPrompt(){
  const here=gitems.filter(g=>g.x===P.x&&g.y===P.y);let h='';
  if(here.length)h=here.map(g=>`<span style="color:${RAR[g.it.def.r]}">${g.it.def.n}</span>`).join(', ')+' — <kbd>G</kbd> take';
  {const fx=P.x+DIRS[P.dir][0],fy=P.y+DIRS[P.dir][1],c=map.g[fy]&&map.g[fy][fx];
-  if(c===3)h+=(h?'<br>':'')+(P.inv.some(i=>i.def.t==='key')?'A locked vault door — walk forward to use your Iron Key':'A locked vault door. Find its key somewhere on this floor');
-  else if(c===2)h+=(h?'<br>':'')+'A heavy wooden door — walk forward to open it'}
- if(map.stairs&&P.x===map.stairs.x&&P.y===map.stairs.y)h+=(h?'<br>':'')+'A ladder leads down into the dark — <kbd>Enter</kbd> descend';
+  if(c===3)h+=(h?'<br>':'')+(P.inv.some(i=>i.def.n==='Iron Key')?'A locked vault door — walk forward to use your Iron Key':'A locked vault door. Find its key somewhere on this floor');
+  else if(c===2)h+=(h?'<br>':'')+'A heavy wooden door — walk forward to open it';
+  const ch=chestAt(fx,fy),ft=featAhead(),gt=gateAt(fx,fy),tp=trapAt(fx,fy),pt=map.plates.find(q=>q.x===fx&&q.y===fy),pr=map.plates.find(q=>q.x===P.x&&q.y===P.y);let t='';
+  if(ch&&!ch.open)t=['A wooden chest','An iron chest','A gilded chest'][ch.tier]+(ch.mimic&&tierNow>=5?' (is it breathing?)':ch.trap&&tierNow>=4?' (a wire glints under the lid)':'')+' — walk forward to open it';
+  else if(ft&&!ft.on)t={button:'One of these stones sits loose — walk forward to press it',lever:'An iron lever — walk forward to pull it',note:'Words are scratched here — walk forward to read them',mural:'Runes carved in a row — walk forward to study them',statue:'A stone guardian with one empty eye socket — walk forward',brazier:'A cold brazier — walk forward to light it',riddle:'A great stone face watches you — walk forward to speak',fountain:'A clear fountain — walk forward to drink',altar:'A hungry altar — walk forward'}[ft.k];
+  else if(gt)t=gt.kind==='button'?'Iron bars. Something gleams behind them':'A sealed stone gate — walk forward to inspect it';
+  else if(pt)t='Floor rune: the '+GLYPHN[pt.gl]+(pt.lit?' (lit)':'');
+  else if(tp&&(tp.k==='timed'))t='Spikes! Cross when they drop';else if(tp&&tp.k==='blade')t='A swinging blade! Time your step';else if(tp&&tp.k==='flame')t='A flame spout! Wait for it to die down';
+  else if(tp&&tp.k==='crack')t=tp.s?'Broken floor. One more step will bring it down':'The floor ahead is cracked';
+  else if(tp&&!tp.s&&tierNow>=3)t=tp.k==='plate'?'Your light picks out holes in the floor. Spikes!':'Your light picks out a pressure plate';
+  else if(pr&&!t&&!h)t='You stand on the '+GLYPHN[pr.gl]+' rune';
+  if(t)h+=(h?'<br>':'')+t}
+ if(map.stairs&&P.x===map.stairs.x&&P.y===map.stairs.y)h+=(h?'<br>':'')+(map.grate?'An iron grate covers the ladder. There must be a lever somewhere':'A ladder leads down into the dark — <kbd>Enter</kbd> descend');
  if($('prompt').innerHTML!==h)$('prompt').innerHTML=h}
 const logEl=$('log');
 function msg(t,c){const d=document.createElement('div');d.textContent=t;if(c)d.style.color=c;logEl.appendChild(d);while(logEl.children.length>5)logEl.firstChild.remove();
@@ -1804,7 +2208,10 @@ function drawMap(cvs,big){
   if(map.g[y][x]===0){if(explored[x+y*MW]){c.fillStyle='#6a5a48';c.fillRect(x*S,y*S,S,S)}}
   else{let n=false;for(let j=-1;j<=1&&!n;j++)for(let i=-1;i<=1;i++){const xx=x+i,yy=y+j;if(xx>=0&&yy>=0&&xx<MW&&yy<MH&&map.g[yy][xx]===0&&explored[xx+yy*MW]){n=true;break}}if(n){c.fillStyle='#2c2018';c.fillRect(x*S,y*S,S,S)}}}
  for(const d of map.doors)if(explored[d.x+d.y*MW]&&!d.open){c.fillStyle=d.locked?'#e8b840':'#a8703a';c.fillRect(d.x*S+(d.ns?0:S*.3),d.y*S+(d.ns?S*.3:0),d.ns?S:S*.4,d.ns?S*.4:S)}
- if(map.stairs&&explored[map.stairs.x+map.stairs.y*MW]){c.fillStyle='#60c0ff';c.fillRect(map.stairs.x*S,map.stairs.y*S,S,S)}
+ for(const q of map.seals)if(!q.open&&explored[q.x+q.y*MW]){c.fillStyle='#b070ff';c.fillRect(q.x*S+(q.ns?0:S*.25),q.y*S+(q.ns?S*.25:0),q.ns?S:S*.5,q.ns?S*.5:S)}
+ for(const f of map.feats)if(explored[f.x+f.y*MW]&&f.k!=='button'){c.fillStyle=f.on?'#5a5060':f.k==='brazier'?'#ff9a40':f.k==='fountain'?'#60d8ff':'#d090ff';c.beginPath();c.arc((f.x+.5+DIRS[f.d][0]*.6)*S,(f.y+.5+DIRS[f.d][1]*.6)*S,S*.32,0,7);c.fill()}
+ for(const q of map.chests)if(!q.gone&&explored[q.x+q.y*MW]){c.fillStyle=q.open?'#7a5a30':'#ffc040';c.fillRect((q.x+.15)*S,(q.y+.25)*S,S*.7,S*.5)}
+ if(map.stairs&&explored[map.stairs.x+map.stairs.y*MW]){c.fillStyle=map.grate?'#7a8090':'#60c0ff';c.fillRect(map.stairs.x*S,map.stairs.y*S,S,S)}
  if(map.hall&&explored[map.hall.cx+map.hall.cy*MW]){c.fillStyle='#ff5a2a';c.beginPath();c.arc((map.hall.cx+.5)*S,(map.hall.cy+.5)*S,S,0,7);c.fill()}
  if(big)golds.forEach(g=>{if(explored[g.x+g.y*MW]){c.fillStyle='#ffd040';c.beginPath();c.arc((g.x+.5)*S,(g.y+.5)*S,S*.22,0,7);c.fill()}});
  if(big)gitems.forEach(g=>{if(explored[g.x+g.y*MW]){c.fillStyle=RAR[g.it.def.r];c.fillRect((g.x+.3)*S,(g.y+.3)*S,S*.4,S*.4)}});
@@ -1813,12 +2220,12 @@ function drawMap(cvs,big){
 
 /* ---------- inventory ---------- */
 function stat(it){const d=it.def;switch(d.t){
- case 'weapon':return d.d[0]+'–'+d.d[1]+' damage · '+d.cd+'s swing · strain '+d.w+' · '+TRAIT[d.m][0]+': '+TRAIT[d.m][1]+(d.bane?' · double damage to dragons':'');
+ case 'weapon':return (it.dur<it.def.dur?'Condition '+Math.ceil(it.dur/it.def.dur*100)+'% · ':'')+d.d[0]+'–'+d.d[1]+' damage · '+d.cd+'s swing · lasts '+it.dur+' more hits · strain '+d.w+' · '+TRAIT[d.m][0]+': '+TRAIT[d.m][1]+(d.bane?' · double damage to dragons':'');
  case 'armor':return 'Blocks '+Math.round(d.ar*100)+'% of damage'+(d.fire?' · halves fire':'');
  case 'shield':return Math.round(d.blk*100)+'% chance to block a blow';
  case 'ring':return d.desc;
  case 'torch':return VIS[d.tier].name+' vision · '+Math.ceil(it.burn)+'s of light left';
- case 'key':return 'Opens one locked door';
+ case 'key':return d.n==='Iron Key'?'Opens one locked door':'A gem eye, warm to the touch. Some statue is missing it';
  case 'potion':return d.fx==='cure'?'Cures poison, chill and burning':d.fx==='heal'?(d.v>500?'Heals all wounds':'Heals '+d.v+' damage'):d.fx==='calm'?'Calms your heart for 30s':'+'+d.v+' power for good';
  case 'scroll':return d.fx==='map'?'Reveals the whole floor':d.fx==='cleanse'?'Breaks the curse on your gear':'Refills your current light'}}
 const isEq=it=>Object.values(P.eq).includes(it);
@@ -1840,13 +2247,13 @@ $('invc').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)
  updGear();updPrompt();renderInv()});
 let ovT=0;const ovOK=()=>performance.now()-ovT>450; // a phone tap's trailing click must not close the panel it just opened
 function toggleInv(){const o=$('inv');if(o.hidden){if(!$('mapov').hidden)toggleMap();renderInv();o.hidden=false;paused=true;ovT=performance.now()}else{o.hidden=true;paused=false}}
-function toggleMap(){const o=$('mapov');if(o.hidden){if(!$('inv').hidden)toggleInv();drawMap($('bigmap'),true);o.hidden=false;paused=true;ovT=performance.now()}else{o.hidden=true;paused=false}}
+function toggleMap(){const o=$('mapov');if(o.hidden){if(!$('inv').hidden)toggleInv();drawMap($('bigmap'),true);drawClues();o.hidden=false;paused=true;ovT=performance.now()}else{o.hidden=true;paused=false}}
 $('mapov').addEventListener('click',()=>{if(ovOK())toggleMap()});
 $('inv').addEventListener('click',e=>{if(e.target.id==='inv'&&ovOK())toggleInv()});
 
 /* ---------- input ---------- */
 const KEYS={KeyW:'fw',ArrowUp:'fw',KeyS:'bk',ArrowDown:'bk',KeyA:'tl',ArrowLeft:'tl',KeyD:'tr',ArrowRight:'tr',KeyQ:'sl',KeyE:'sr',Space:'atk',KeyF:'atk',KeyG:'get',KeyI:'inv',Tab:'inv',KeyM:'map',Enter:'down',KeyH:'heal'};
-addEventListener('keydown',e=>{if(state!=='play')return;if(e.code==='Escape'){if(!$('inv').hidden)toggleInv();if(!$('mapov').hidden)toggleMap();return}
+addEventListener('keydown',e=>{if(state!=='play')return;if(!$('ask').hidden){const b=$('askb').children,k=/^(Digit|Numpad)([1-4])$/.exec(e.code);e.preventDefault();if(k&&b[k[2]-1])answer(k[2]-1);else if(e.code==='Escape'||(b.length===1&&!e.repeat&&ovOK()))answer(b.length-1);return}if(e.code==='Escape'){if(!$('inv').hidden)toggleInv();if(!$('mapov').hidden)toggleMap();return}
  const a=KEYS[e.code];if(!a)return;e.preventDefault();if(e.repeat&&!['fw','bk','sl','sr','atk','tl','tr'].includes(a))return;act(a)});
 cv.addEventListener('pointerdown',e=>{if(state==='play'&&e.pointerType==='mouse'&&e.button===0)act('atk')});
 document.querySelectorAll('#touch button,#touch2 button').forEach(b=>b.addEventListener('pointerdown',e=>{e.preventDefault();act(b.dataset.k)}));
@@ -1855,7 +2262,7 @@ document.querySelectorAll('#touch button,#touch2 button').forEach(b=>b.addEventL
 const titleG=new THREE.Group();
 let titleDragon=null;
 function setupTitle(){
- P={eq:{torch:{def:{tier:5}}}};setVis(true);P=null;
+ P={eq:{torch:{def:{tier:6}}}};setVis(true);P=null;
  floorN=5;PM=propMats(5);
  titleDragon=buildMonster(BOSS);titleDragon.root.scale.setScalar(1);titleG.add(titleDragon.root);
  const base=new THREE.Group();titleG.add(base);
@@ -1884,10 +2291,11 @@ function titleUpdate(dt){T+=dt;const a=Math.sin(T*.15)*.7+.5;
  updPS(dt)}
 
 /* ---------- game flow ---------- */
-function startGame(sd){
+function startGame(sd){try{startGame0(sd)}catch(e){console.error(e);$('title').hidden=false;$('hud').hidden=true;state='title';window.__bootShow&&window.__bootShow('The game hit an error starting on this device: '+(e&&e.message||e)+'. Try opening the file in Chrome.')}}
+function startGame0(sd){
  SEED=((typeof sd==='string'&&sd)||$('seed').value.trim()||rndSeed()).toUpperCase().slice(0,24);$('seed').value='';
  if(!AC)initAudio();
- scene.remove(titleG);T=0;FLAMES=[];
+ scene.remove(titleG);T=0;supT=supW=sniff=0;FLAMES=[];
  newPlayer();buildFloor(1);updGear();
  $('title').hidden=true;$('end').hidden=true;$('hud').hidden=false;$('dark').style.opacity=0;logEl.innerHTML='';
  state='play';paused=false;trans=0;P.t0=performance.now();
@@ -1895,8 +2303,8 @@ function startGame(sd){
  msg('Watch your heart. Rest when it races.','#e8d8b8');
  updPrompt()}
 const fmtT=t=>Math.floor(t/60)+':'+String(Math.floor(t%60)).padStart(2,'0');
-const liveScore=()=>(floorN-1)*1000+P.kills*40+P.secrets*250+P.vaults*300+(P.gold||0);
-function scoreOf(win,secs){return (win?5:floorN-1)*1000+P.kills*40+P.secrets*250+P.vaults*300+(P.gold||0)+(win?6000+Math.max(0,4000-Math.round(secs)*2):0)}
+const liveScore=()=>(floorN-1)*1000+P.kills*40+P.secrets*250+P.vaults*300+P.puzzles*300+P.chests*50+(P.gold||0);
+function scoreOf(win,secs){return (win?5:floorN-1)*1000+P.kills*40+P.secrets*250+P.vaults*300+P.puzzles*300+P.chests*50+(P.gold||0)+(win?6000+Math.max(0,4000-Math.round(secs)*2):0)}
 let RUNS=[];
 try{RUNS=JSON.parse(localStorage.getItem('torchheart.runs')||'[]')}catch(e){RUNS=[]}
 let DBX=null,dbRead=false;
@@ -1915,12 +2323,12 @@ function endGame(win,src){
  if(state!=='play')return;state='end';const secs=(performance.now()-P.t0)/1000;
  if(win){SFX.win();$('endt').textContent='Victory';$('endp').textContent='Vorthrax, the Ember Wyrm, lies dead on its hoard. You climb back to daylight with the dragon\'s heart in your pack and your own still beating.';}
  else{$('endt').textContent='Your heart stops';const m=src&&src.def?src:src&&mons.find(x=>x.x===src.x&&x.y===src.y);
-  $('endp').textContent='You fell on floor '+floorN+', '+FLOORS[floorN-1].name+(src&&src.cause==='poison'?', the poison finishing what the dark began':src&&src.cause==='fire'?', burned alive':src&&src.cause==='blade'?', bled dry by your own cursed blade':m&&m.def?', slain by '+(m.def.boss?'Vorthrax':'a '+m.def.name):'')+'. The dungeon keeps your torch.'}
+  $('endp').textContent='You fell on floor '+floorN+', '+FLOORS[floorN-1].name+(src&&src.cause==='poison'?', the poison finishing what the dark began':src&&src.cause==='fire'?', burned alive':src&&src.cause==='trap'?', undone by '+src.what:src&&src.cause==='blade'?', bled dry by your own cursed blade':m&&m.def?', slain by '+(m.def.boss?'Vorthrax':'a '+m.def.name):'')+'. The dungeon keeps your torch.'}
  const score=scoreOf(win,secs),run={score,win:!!win,floor:floorN,kills:P.kills,secs:Math.round(secs),seed:SEED,gold:P.gold||0,date:Date.now()};
  const prevBest=RUNS.length?RUNS[0].score:0;mergeRuns([run]);saveRuns();
  $('score').textContent=score.toLocaleString();$('newbest').textContent=score>prevBest?'New best run!':'';
  const stat2=(k,v)=>{const sp=document.createElement('span');sp.append(k+' ');const b=document.createElement('b');b.textContent=v;sp.appendChild(b);return sp};
- const es=$('ends');es.innerHTML='';es.append(stat2('Floor',floorN),stat2('Slain',P.kills),stat2('Secrets',P.secrets),stat2('Vaults',P.vaults),stat2('Gold',(P.gold||0).toLocaleString()),stat2('Time',fmtT(run.secs)),stat2('Power',maxP()),stat2('Heart',Math.round(P.cond/(1+P.cond)*100)+'% steadier'),stat2('Seed',SEED));
+ const es=$('ends');es.innerHTML='';es.append(stat2('Floor',floorN),stat2('Slain',P.kills),stat2('Secrets',P.secrets),stat2('Vaults',P.vaults),stat2('Puzzles',P.puzzles),stat2('Chests',P.chests),stat2('Gold',(P.gold||0).toLocaleString()),stat2('Time',fmtT(run.secs)),stat2('Power',maxP()),stat2('Heart',Math.round(P.cond/(1+P.cond)*100)+'% steadier'),stat2('Seed',SEED));
  renderBest($('bestE'),run);renderBest($('bestT'),null);
  $('end').hidden=false;$('dark').style.opacity=win?0:.6}
 $('start').addEventListener('click',startGame);
@@ -1936,7 +2344,7 @@ function loop(now){requestAnimationFrame(loop);const dt=Math.min(.05,(now-last)/
  renderer.render(scene,camera)}
 setupTitle();resize();requestAnimationFrame(loop);
 window.__TH={get P(){return P},get mons(){return mons},get map(){return map},act,buildFloor:n=>{buildFloor(n);updGear()},equip,mkItem,byName,startGame,spawnMon,MON,BOSS,
- get camera(){return camera},get info(){return renderer.info.render},get gitems(){return gitems},dropItem,setT:v=>{T=v},get hazards(){return hazards},get golds(){return golds},dropGold,TREAS,get SEED(){return SEED},hurt,afflict,openDoor,get RUNS(){return RUNS}};
+ get camera(){return camera},get info(){return renderer.info.render},get gitems(){return gitems},dropItem,setT:v=>{T=v},get hazards(){return hazards},get golds(){return golds},get explored(){return explored},get floor(){return floorN},supply,wear,explore,rollItem,get opac(){return cv.style.opacity},get VC(){return VC},get clues(){return CLUES},get balls(){return balls},get darts(){return darts},useAhead,answer,openChest,stepOn,trapHurt,killMon,genMap,get dist(){return distF},buildDist,updPrompt,dropGold,TREAS,get SEED(){return SEED},hurt,afflict,openDoor,get RUNS(){return RUNS}};
 }
 
 </script>
